@@ -5,11 +5,12 @@ INCLUDE  = include
 CPP      = $(shell find src/        -type f -name '*.cpp')
 HPP      = $(shell find $(INCLUDE)/ -type f -name '*.hpp')
 INL      = $(shell find $(INCLUDE)/ -type f -name '*.inl')
-OBJ      = $(patsubst %.cpp,%.o, $(CPP))
 
-HEADER   = $(INCLUDE)/meta/headers.hpp
-PCH      = $(HEADER).gch
-SCRIPT   = misc/script/sort
+HEADER   = $(INCLUDE)/meta/headers.hpp \
+           $(INCLUDE)/framework/meta/headers.hpp
+
+OBJ      = $(patsubst %.cpp,%.o      , $(CPP)   )
+PCH      = $(patsubst %.hpp,%.hpp.gch, $(HEADER))
 
 TOTAL    = $(words $(OBJ))
 CORES    = $(shell nproc)
@@ -25,6 +26,7 @@ SESSION  = settings.json        \
            checksum.json        \
            log.txt
 
+SCRIPT   = misc/script/sort
 DATA     = data/
 
 GARBAGE  = $(PCH) $(OBJ) $(PROJECT) $(CMAKE) $(SESSION)
@@ -80,11 +82,11 @@ info:
 	$(ECHO)
 	$(ECHO) $(CYAN) "Building " $(NORMAL) : $(PROJECT)
 	$(ECHO)
-	$(ECHO) $(PURPLE) "Threads  " $(NORMAL) : $(YELLOW)$(CORES)   $(NORMAL)
-	$(ECHO) $(PURPLE) "Files    " $(NORMAL) : $(YELLOW)$(TOTAL)   $(NORMAL)
+	$(ECHO) $(PURPLE) "Threads  " $(NORMAL) : $(YELLOW)$(CORES)$(NORMAL)
+	$(ECHO) $(PURPLE) "Files    " $(NORMAL) : $(YELLOW)$(TOTAL)$(NORMAL)
 	$(ECHO)
-	$(ECHO) $(RED) "C flags  " $(NORMAL) : $(YELLOW)$(CFLAGS)  $(NORMAL)
-	$(ECHO) $(RED) "LD flags " $(NORMAL) : $(YELLOW)$(LDFLAGS) $(NORMAL)
+	$(ECHO) $(RED) "C flags  " $(NORMAL) : $(YELLOW)$(CFLAGS) $(NORMAL)
+	$(ECHO) $(RED) "LD flags " $(NORMAL) : $(YELLOW)$(LDFLAGS)$(NORMAL)
 	$(ECHO)
 
 
@@ -98,16 +100,17 @@ $(PROJECT): $(OBJ)
 	$(ECHO)
 
 
-$(OBJ) : $(PCH)
-$(PCH) : $(HPP) $(INL)
-	$(ECHO) $(BLUE) "Header   " $(NORMAL) ": $(HEADER)"
-	$(ECHO)
-	$(CC) $(CFLAGS) -o $@ -c $(HEADER)
+$(OBJ): $(PCH)
 
 
-.cpp.o:
+%.hpp.gch: %.hpp $(HPP) $(INL)
+	$(ECHO) $(BLUE) "Header   " $(NORMAL) ": $(<)"
+	$(CC) $(CFLAGS) -o $(@) -c $(<)
+
+
+%.o: %.cpp
 	$(ECHO) $(GREEN) "Compiling" $(NORMAL) ": $(<)"
-	$(CC) $(CFLAGS) -o $@ -c $<
+	$(CC) $(CFLAGS) -o $(@) -c $(<)
 
 
 prepare:
