@@ -14,14 +14,14 @@ namespace ach
 		         Process(ach::StateGame *_owner);
 		virtual ~Process();
 
-		virtual void update()         {};
-		virtual void render()         {};
-		virtual void event(sf::Event) {};
+		virtual void update()               {};
+		virtual void render()               {};
+		virtual void event(SFML_EVENT_DECL) {};
 
-		virtual void translate()      {};
-		virtual void style()          {};
+		virtual void translate()            {};
+		virtual void style()                {};
 
-		virtual void refresh()        {};
+		virtual void refresh()              {};
 	};
 }
 

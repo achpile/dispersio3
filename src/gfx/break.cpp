@@ -22,7 +22,7 @@ ach::EffectBreak::EffectBreak(sf::Vector2f pos, sf::Sprite *spr, float life, flo
 
 	sf::IntRect r      = spr->getTextureRect();
 
-	particle->spr->setTexture(spr->getTexture());
+	particle->spr->setTexture(SFML_SPRITE_GET_TEXTURE(spr));
 	particle->spr->setTextureRect(r);
 
 	particle->add(-3.0f * MATH_PI / 4.0f);
@@ -35,10 +35,10 @@ ach::EffectBreak::EffectBreak(sf::Vector2f pos, sf::Sprite *spr, float life, flo
 	particle->particles[2]->pos += sf::Vector2f( 4.0f,  4.0f);
 	particle->particles[3]->pos += sf::Vector2f(-4.0f,  4.0f);
 
-	particle->particles[0]->rect = sf::IntRect(r.left              , r.top               , r.width / 2, r.height / 2);
-	particle->particles[1]->rect = sf::IntRect(r.left + r.width / 2, r.top               , r.width / 2, r.height / 2);
-	particle->particles[2]->rect = sf::IntRect(r.left + r.width / 2, r.top + r.height / 2, r.width / 2, r.height / 2);
-	particle->particles[3]->rect = sf::IntRect(r.left              , r.top + r.height / 2, r.width / 2, r.height / 2);
+	particle->particles[0]->rect = sf::IntRect(SFML_RECT_ARG(SFML_RECT_LEFT(r)                         , SFML_RECT_TOP(r)                          , SFML_RECT_WIDTH(r) / 2, SFML_RECT_HEIGHT(r) / 2));
+	particle->particles[1]->rect = sf::IntRect(SFML_RECT_ARG(SFML_RECT_LEFT(r) + SFML_RECT_WIDTH(r) / 2, SFML_RECT_TOP(r)                          , SFML_RECT_WIDTH(r) / 2, SFML_RECT_HEIGHT(r) / 2));
+	particle->particles[2]->rect = sf::IntRect(SFML_RECT_ARG(SFML_RECT_LEFT(r) + SFML_RECT_WIDTH(r) / 2, SFML_RECT_TOP(r) + SFML_RECT_HEIGHT(r) / 2, SFML_RECT_WIDTH(r) / 2, SFML_RECT_HEIGHT(r) / 2));
+	particle->particles[3]->rect = sf::IntRect(SFML_RECT_ARG(SFML_RECT_LEFT(r)                         , SFML_RECT_TOP(r) + SFML_RECT_HEIGHT(r) / 2, SFML_RECT_WIDTH(r) / 2, SFML_RECT_HEIGHT(r) / 2));
 }
 
 

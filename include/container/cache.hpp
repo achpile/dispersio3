@@ -56,6 +56,7 @@ namespace ach
 		void update();
 		void render();
 
+		void create();
 		void style();
 
 		/*  data.cpp  */

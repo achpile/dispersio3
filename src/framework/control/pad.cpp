@@ -106,7 +106,7 @@ bool ach::ControlPad::bind(ach::ControlAction action, sf::Keyboard::Key code)
 	if (!pair_has_enum(code, pairKey))
 		return false;
 
-	if (code == sf::Keyboard::Unknown)
+	if (code == sf::Keyboard::Key::Unknown)
 		return false;
 
 	for (int i = 0; i < ach::ControlAction::caCount; i++)

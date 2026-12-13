@@ -10,7 +10,7 @@ ach::Text::Text(ach::TextStyle *theme)
 {
 	align   = ach::TextAlign::taLeft;
 	layer   = ach::RenderLayer::rlGUI;
-	text    = new sf::Text();
+	text    = new sf::Text(SFML_TEXT_ARG(*theme->font));
 	pos     = sf::Vector2f(0.0f, 0.0f);
 	width   = 0.0f;
 	string  = "";
@@ -286,7 +286,7 @@ void ach::Text::merge()
 
 		text->setString(str + " " + words[i]);
 
-		if (text->getLocalBounds().width > width)
+		if (SFML_RECT_WIDTH(text->getLocalBounds()) > width)
 		{
 			strings.push_back(str);
 			str = "";

@@ -16,7 +16,7 @@ namespace ach
 
 		void update();
 		void render();
-		void event(sf::Event);
+		void event(SFML_EVENT_DECL);
 	};
 }
 

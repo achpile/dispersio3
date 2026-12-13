@@ -14,7 +14,7 @@ ach::BossMain::BossMain(ach::ProcessWorld *_world, json_t *obj) : Boss(_world, o
 	fistL = new ach::Model(db->getModel(json_object_get_string(base->model, "Fist" )));
 	fistR = new ach::Model(db->getModel(json_object_get_string(base->model, "Fist" )));
 
-	pos   = sf::Vector2f(rect_center(rect).x, rect.top + rect.height - 80);
+	pos   = sf::Vector2f(rect_center(rect).x, SFML_RECT_WIDTH(rect) + SFML_RECT_HEIGHT(rect) - 80);
 
 	warning   = db->getSheet(json_object_get_string(base->gfx, "Warning"  ));
 	explosion = db->getSheet(json_object_get_string(base->gfx, "Explosion"));
@@ -176,7 +176,7 @@ void ach::BossMain::damage()
 	idle();
 	unpress();
 	list_delete(world->map->projectiles);
-	world->map->gfx.push_back(new ach::EffectFall(this, boulder, sf::Vector2f(pos.x, rect.top - boulder->sheet->size.y / 2.0f), pos.y));
+	world->map->gfx.push_back(new ach::EffectFall(this, boulder, sf::Vector2f(pos.x, SFML_RECT_TOP(rect) - boulder->sheet->size.y / 2.0f), pos.y));
 
 	state = ach::BossMainState::bmsDamage;
 }
@@ -223,9 +223,9 @@ void ach::BossMain::hit()
 ***********************************************************************/
 bool ach::BossMain::collide(sf::FloatRect r)
 {
-	if (r.intersects(sf::FloatRect(pos.x - 16.0f, pos.y - 16.0f, 32.0f, 32.0f))) return true;
-	if (r.intersects(sf::FloatRect(pos.x - 48.0f, pos.y        , 32.0f, 32.0f))) return true;
-	if (r.intersects(sf::FloatRect(pos.x + 16.0f, pos.y        , 32.0f, 32.0f))) return true;
+	if (SFML_RECT_INTERSECTS(r, sf::FloatRect(SFML_RECT_ARG(pos.x - 16.0f, pos.y - 16.0f, 32.0f, 32.0f)))) return true;
+	if (SFML_RECT_INTERSECTS(r, sf::FloatRect(SFML_RECT_ARG(pos.x - 48.0f, pos.y        , 32.0f, 32.0f)))) return true;
+	if (SFML_RECT_INTERSECTS(r, sf::FloatRect(SFML_RECT_ARG(pos.x + 16.0f, pos.y        , 32.0f, 32.0f)))) return true;
 
 	return false;
 }
@@ -708,11 +708,11 @@ void ach::BossMain::attack()
 		// -------------------------------------------------------------
 
 		case 7:
-			shot(sf::Vector2f(rect_center(rect).x + random_float(-150.0f, -90.0f), rect.top + weapon->projectile->radius), sf::Vector2f(0.0f, -1.0f));
-			shot(sf::Vector2f(rect_center(rect).x + random_float( -90.0f, -30.0f), rect.top + weapon->projectile->radius), sf::Vector2f(0.0f, -1.0f));
-			shot(sf::Vector2f(rect_center(rect).x + random_float( -30.0f,  30.0f), rect.top + weapon->projectile->radius), sf::Vector2f(0.0f, -1.0f));
-			shot(sf::Vector2f(rect_center(rect).x + random_float(  30.0f,  90.0f), rect.top + weapon->projectile->radius), sf::Vector2f(0.0f, -1.0f));
-			shot(sf::Vector2f(rect_center(rect).x + random_float(  90.0f, 150.0f), rect.top + weapon->projectile->radius), sf::Vector2f(0.0f, -1.0f));
+			shot(sf::Vector2f(rect_center(rect).x + random_float(-150.0f, -90.0f), SFML_RECT_TOP(rect) + weapon->projectile->radius), sf::Vector2f(0.0f, -1.0f));
+			shot(sf::Vector2f(rect_center(rect).x + random_float( -90.0f, -30.0f), SFML_RECT_TOP(rect) + weapon->projectile->radius), sf::Vector2f(0.0f, -1.0f));
+			shot(sf::Vector2f(rect_center(rect).x + random_float( -30.0f,  30.0f), SFML_RECT_TOP(rect) + weapon->projectile->radius), sf::Vector2f(0.0f, -1.0f));
+			shot(sf::Vector2f(rect_center(rect).x + random_float(  30.0f,  90.0f), SFML_RECT_TOP(rect) + weapon->projectile->radius), sf::Vector2f(0.0f, -1.0f));
+			shot(sf::Vector2f(rect_center(rect).x + random_float(  90.0f, 150.0f), SFML_RECT_TOP(rect) + weapon->projectile->radius), sf::Vector2f(0.0f, -1.0f));
 		break;
 
 		// -------------------------------------------------------------

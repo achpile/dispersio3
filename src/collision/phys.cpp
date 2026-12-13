@@ -23,8 +23,8 @@ void ach::Phys::update()
 ***********************************************************************/
 void ach::Phys::calc()
 {
-	rect.left = pos.x - rect.width  / 2.0f;
-	rect.top  = pos.y - rect.height / 2.0f;
+	SFML_RECT_LEFT(rect) = pos.x - SFML_RECT_WIDTH (rect) / 2.0f;
+	SFML_RECT_TOP (rect) = pos.y - SFML_RECT_HEIGHT(rect) / 2.0f;
 }
 
 
@@ -69,8 +69,8 @@ void ach::Phys::resize(sf::Vector2f _size)
 {
 	size = _size;
 
-	rect.width  = size.x;
-	rect.height = size.y;
+	SFML_RECT_WIDTH (rect) = size.x;
+	SFML_RECT_HEIGHT(rect) = size.y;
 
 	reset();
 }

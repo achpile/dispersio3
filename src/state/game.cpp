@@ -53,7 +53,7 @@ void ach::StateGame::update()
      * event
 
 ***********************************************************************/
-void ach::StateGame::event(sf::Event e)
+void ach::StateGame::event(SFML_EVENT_DECL e)
 {
 	proc->event(e);
 }

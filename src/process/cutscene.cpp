@@ -88,20 +88,16 @@ void ach::ProcessCutscene::render()
      * event
 
 ***********************************************************************/
-void ach::ProcessCutscene::event(sf::Event e)
+void ach::ProcessCutscene::event(SFML_EVENT_DECL e)
 {
 	if (!active)
 		return;
 
-	switch (e.type)
+	if (SFML_EVENT_CHECK(e, sf::Event::MouseButtonReleased  ) ||
+	    SFML_EVENT_CHECK(e, sf::Event::KeyPressed           ) ||
+	    SFML_EVENT_CHECK(e, sf::Event::JoystickButtonPressed))
 	{
-		case sf::Event::MouseButtonReleased:
-		case sf::Event::KeyPressed:
-		case sf::Event::JoystickButtonPressed:
-			finish();
-
-		default:
-			break;
+		finish();
 	}
 }
 

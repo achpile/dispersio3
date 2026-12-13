@@ -36,7 +36,7 @@ namespace ach
 		void update();
 		void render();
 
-		void event(sf::Event e);
+		void event(SFML_EVENT_DECL e);
 
 		void translate();
 		void style();

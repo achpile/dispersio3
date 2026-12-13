@@ -117,7 +117,12 @@ void ach::Boss::check(sf::FloatRect _rect)
 
 	sf::FloatRect intersection;
 
-	if (rect.intersects(_rect, intersection) && intersection == _rect)
+	if (!SFML_RECT_INTERSECTS(rect, _rect))
+		return;
+
+	SFML_RECT_INTERSECTION(rect, _rect, intersection);
+
+	if (intersection == _rect)
 	{
 		active = true;
 

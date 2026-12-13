@@ -18,14 +18,14 @@ namespace ach
 
 	struct StateBase
 	{
-		         StateBase()          {};
-		virtual ~StateBase()          {};
+		         StateBase()                {};
+		virtual ~StateBase()                {};
 
-		virtual void update()         {};
-		virtual void event(sf::Event) {};
+		virtual void update()               {};
+		virtual void event(SFML_EVENT_DECL) {};
 
-		virtual void translate()      {};
-		virtual void style()          {};
+		virtual void translate()            {};
+		virtual void style()                {};
 	};
 }
 

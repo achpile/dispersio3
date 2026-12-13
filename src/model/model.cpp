@@ -65,7 +65,7 @@ void ach::Model::render(sf::Vector2f pos)
 	spr->setColor(color);
 	spr->setScale(scale);
 	spr->setPosition(pos);
-	spr->setRotation(angle);
+	spr->setRotation(SFML_ANGLE_ARG(angle));
 
 	rm->draw(spr, layer, shader);
 }

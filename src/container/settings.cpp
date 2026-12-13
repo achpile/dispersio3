@@ -157,22 +157,9 @@ sf::VideoMode ach::Settings::getWindowMode()
 		return sf::VideoMode::getDesktopMode();
 
 
-	return sf::VideoMode(json_object_get_branch_integer(data, "Window.Width" ),
-	                     json_object_get_branch_integer(data, "Window.Height"),
+	return sf::VideoMode(SFML_VECTOR_ARG((unsigned int)json_object_get_branch_integer(data, "Window.Width" ),
+	                                     (unsigned int)json_object_get_branch_integer(data, "Window.Height")),
 	                     32);
-}
-
-
-
-/***********************************************************************
-     * Settings
-     * getWindowStyle
-
-***********************************************************************/
-sf::Uint32 ach::Settings::getWindowStyle()
-{
-	if (isFullscreen()) return sf::Style::Fullscreen;
-	else                return sf::Style::Default;
 }
 
 
@@ -190,8 +177,8 @@ sf::Vector2i ach::Settings::getWindowPosition()
 	sf::VideoMode desktop = sf::VideoMode::getDesktopMode();
 	sf::Vector2i  offset;
 
-	offset.x = (desktop.width  - json_object_get_branch_integer(data, "Window.Width" )) / 2;
-	offset.y = (desktop.height - json_object_get_branch_integer(data, "Window.Height")) / 2;
+	offset.x = (SFML_VIDEOMODE_WIDTH(desktop)  - json_object_get_branch_integer(data, "Window.Width" )) / 2;
+	offset.y = (SFML_VIDEOMODE_HEIGHT(desktop) - json_object_get_branch_integer(data, "Window.Height")) / 2;
 
 	if (offset.x < 0)
 		offset.x = 0;

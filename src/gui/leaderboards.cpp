@@ -12,7 +12,7 @@ ach::Leaderboards::Leaderboards()
 	padding   = MENU_PADDING;
 	width     = RENDER_LAYER_GUI_X - MENU_LEADER_WIDTH - padding * 3;
 
-	text      = new sf::Text();
+	text      = new sf::Text(SFML_TEXT_ARG(*theme->menu.text->font));
 	boxSelect = new ach::RectangleShape();
 	boxClass  = new ach::RectangleShape();
 	boxList   = new ach::RectangleShape();
@@ -103,15 +103,17 @@ void ach::Leaderboards::render()
      * event
 
 ***********************************************************************/
-void ach::Leaderboards::event(sf::Event e)
+void ach::Leaderboards::event(SFML_EVENT_DECL e)
 {
-	if (e.type != sf::Event::MouseButtonReleased)
-		return;
+	if (SFML_EVENT_CHECK(e, sf::Event::MouseButtonReleased))
+	{
+		ach::EventMouse s;
 
-	if (e.mouseButton.button != sf::Mouse::Button::Left)
-		return;
+		SFML_EVENT_FILL_MOUSE_CLICK(e, s, sf::Event::MouseButtonReleased)
 
-	click(rm->transform(ach::RenderLayer::rlGUI, sf::Vector2f(e.mouseButton.x, e.mouseButton.y)));
+		if (s.button == sf::Mouse::Button::Left)
+			click(rm->transform(ach::RenderLayer::rlGUI, sf::Vector2f(s.pos)));
+	}
 }
 
 

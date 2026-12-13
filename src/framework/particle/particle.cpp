@@ -14,7 +14,7 @@ ach::Particle::Particle()
 	moving = true;
 	rotate = false;
 	color  = sf::Color::White;
-	rect   = sf::IntRect (0, 0, 0, 0);
+	rect   = sf::IntRect(SFML_RECT_ARG(0, 0, 0, 0));
 	pos    = sf::Vector2f(0.0f, 0.0f);
 	vel    = sf::Vector2f(0.0f, 0.0f);
 	acc    = sf::Vector2f(0.0f, 0.0f);
@@ -71,8 +71,8 @@ void ach::Particle::render(ach::RenderLayer layer)
 	spr->setPosition(pos + offset);
 	spr->setTextureRect(rect);
 	spr->setFillColor(color);
-	spr->setScale(scale, scale);
-	spr->setRotation(angle);
+	spr->setScale(sf::Vector2f(scale, scale));
+	spr->setRotation(SFML_ANGLE_ARG(angle));
 
 	rm->draw(spr, layer);
 }

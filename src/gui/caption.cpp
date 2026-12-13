@@ -10,17 +10,18 @@ ach::Caption::Caption(sf::String caption)
 {
 	fader.set(2.0f);
 
-	spr = new sf::Sprite();
 	tex = new sf::RenderTexture();
 
-	sf::Text *text = new sf::Text(caption, *theme->credits->font, theme->credits->size * 2);
+	sf::Text *text = new sf::Text(SFML_TEXT_ARG(*theme->credits->font), theme->credits->size * 2);
 
+	text->setString(caption);
 	text->setFillColor(sf::Color::White);
 	text->setOutlineColor(sf::Color::Black);
 	text->setOutlineThickness(3.0f);
-	text->setPosition((RENDER_LAYER_GUI_X - text->getGlobalBounds().width) / 2.0f, GUI_MAP_CAPTION_Y);
+	text->setPosition(sf::Vector2f((RENDER_LAYER_GUI_X - SFML_RECT_WIDTH(text->getGlobalBounds())) / 2.0f, GUI_MAP_CAPTION_Y));
 
-	tex->create(RENDER_LAYER_GUI_X, RENDER_LAYER_GUI_Y);
+	SFML_RENDERTEXTURE_INIT(tex, RENDER_LAYER_GUI_X, RENDER_LAYER_GUI_Y);
+
 	tex->setSmooth(false);
 	tex->setRepeated(false);
 	tex->setActive(true);
@@ -28,7 +29,7 @@ ach::Caption::Caption(sf::String caption)
 	tex->draw(*text);
 	tex->display();
 
-	spr->setTexture(tex->getTexture());
+	spr = new sf::Sprite(tex->getTexture());
 
 	delete text;
 }

@@ -18,7 +18,7 @@ sf::Vector2f rect_pos(sf::FloatRect r)
 ***********************************************************************/
 sf::Vector2f rect_size(sf::FloatRect r)
 {
-	return sf::Vector2f(r.width, r.height);
+	return sf::Vector2f(SFML_RECT_WIDTH(r), SFML_RECT_HEIGHT(r));
 }
 
 
@@ -29,7 +29,7 @@ sf::Vector2f rect_size(sf::FloatRect r)
 ***********************************************************************/
 sf::Vector2f rect_center(sf::FloatRect r)
 {
-	return sf::Vector2f(r.left + r.width / 2.0f, r.top + r.height / 2.0f);
+	return sf::Vector2f(SFML_RECT_LEFT(r) + SFML_RECT_WIDTH(r) / 2.0f, SFML_RECT_TOP(r) + SFML_RECT_HEIGHT(r) / 2.0f);
 }
 
 
@@ -40,7 +40,7 @@ sf::Vector2f rect_center(sf::FloatRect r)
 ***********************************************************************/
 sf::Vector2f rect_place(sf::FloatRect r, sf::FloatRect p)
 {
-	return sf::Vector2f(r.left + r.width / 2.0f, r.top + r.height - p.height / 2.0f);
+	return sf::Vector2f(SFML_RECT_LEFT(r) + SFML_RECT_WIDTH(r) / 2.0f, SFML_RECT_TOP(r) + SFML_RECT_HEIGHT(r) - SFML_RECT_HEIGHT(p) / 2.0f);
 }
 
 
@@ -51,7 +51,7 @@ sf::Vector2f rect_place(sf::FloatRect r, sf::FloatRect p)
 ***********************************************************************/
 sf::Vector2f rect_lt(sf::FloatRect r)
 {
-	return sf::Vector2f(r.left, r.top);
+	return sf::Vector2f(SFML_RECT_LEFT(r), SFML_RECT_TOP(r));
 }
 
 
@@ -62,7 +62,7 @@ sf::Vector2f rect_lt(sf::FloatRect r)
 ***********************************************************************/
 sf::Vector2f rect_rt(sf::FloatRect r)
 {
-	return sf::Vector2f(r.left + r.width, r.top);
+	return sf::Vector2f(SFML_RECT_LEFT(r) + SFML_RECT_WIDTH(r), SFML_RECT_TOP(r));
 }
 
 
@@ -73,7 +73,7 @@ sf::Vector2f rect_rt(sf::FloatRect r)
 ***********************************************************************/
 sf::Vector2f rect_lb(sf::FloatRect r)
 {
-	return sf::Vector2f(r.left, r.top + r.height);
+	return sf::Vector2f(SFML_RECT_LEFT(r), SFML_RECT_TOP(r) + SFML_RECT_HEIGHT(r));
 }
 
 
@@ -84,7 +84,7 @@ sf::Vector2f rect_lb(sf::FloatRect r)
 ***********************************************************************/
 sf::Vector2f rect_rb(sf::FloatRect r)
 {
-	return sf::Vector2f(r.left + r.width, r.top + r.height);
+	return sf::Vector2f(SFML_RECT_LEFT(r) + SFML_RECT_WIDTH(r), SFML_RECT_TOP(r) + SFML_RECT_HEIGHT(r));
 }
 
 
@@ -97,10 +97,10 @@ float rect_value(sf::FloatRect r, ach::Direction d)
 {
 	switch (d)
 	{
-		case ach::Direction::dUp   : return r.top;
-		case ach::Direction::dDown : return r.top + r.height;
-		case ach::Direction::dLeft : return r.left;
-		case ach::Direction::dRight: return r.left + r.width;
+		case ach::Direction::dUp   : return SFML_RECT_TOP(r);
+		case ach::Direction::dDown : return SFML_RECT_TOP(r) + SFML_RECT_HEIGHT(r);
+		case ach::Direction::dLeft : return SFML_RECT_LEFT(r);
+		case ach::Direction::dRight: return SFML_RECT_LEFT(r) + SFML_RECT_WIDTH(r);
 		case ach::Direction::dCount: return 0.0f;
 	}
 

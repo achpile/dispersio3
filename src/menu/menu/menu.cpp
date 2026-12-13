@@ -10,7 +10,7 @@ ach::Menu::Menu(void *_context, ach::Callback _callback, ach::MenuTheme *_theme)
 {
 	box      = new ach::RectangleShape();
 	binder   = new ach::ControlPad();
-	text     = new sf::Text();
+	text     = new sf::Text(SFML_TEXT_ARG(*_theme->text->font));
 	binding  = NULL;
 
 	index    = 0;
@@ -88,50 +88,63 @@ void ach::Menu::render()
      * event
 
 ***********************************************************************/
-void ach::Menu::event(sf::Event e)
+void ach::Menu::event(SFML_EVENT_DECL e)
 {
 	if (!enabled)
 		return;
 
 
-	switch (e.type)
+	if (SFML_EVENT_CHECK(e, sf::Event::MouseMoved))
 	{
-		case sf::Event::MouseMoved:
-			hover(rm->transform(ach::RenderLayer::rlGUI, sf::Vector2f(e.mouseMove.x, e.mouseMove.y)));
-			break;
+		ach::EventMouse s;
+
+		SFML_EVENT_FILL_MOUSE_MOVE(e, s, sf::Event::MouseMoved);
+
+		hover(rm->transform(ach::RenderLayer::rlGUI, sf::Vector2f(s.pos)));
+	}
 
 
-		case sf::Event::MouseButtonReleased:
-			if ((e.mouseButton.button != sf::Mouse::Button::Left) && (e.mouseButton.button != sf::Mouse::Button::Right))
-				break;
+	if (SFML_EVENT_CHECK(e, sf::Event::MouseButtonReleased))
+	{
+		ach::EventMouse s;
 
-			click(rm->transform(ach::RenderLayer::rlGUI, sf::Vector2f(e.mouseButton.x, e.mouseButton.y)), e.mouseButton.button == sf::Mouse::Button::Left);
-			break;
+		SFML_EVENT_FILL_MOUSE_CLICK(e, s, sf::Event::MouseButtonReleased)
 
-
-		case sf::Event::KeyPressed:
-			if (binding)
-				binding->bind(e.key.code);
-
-			break;
+		if ((s.button == sf::Mouse::Button::Left) || (s.button == sf::Mouse::Button::Right))
+			click(rm->transform(ach::RenderLayer::rlGUI, sf::Vector2f(s.pos)), s.button == sf::Mouse::Button::Left);
+	}
 
 
-		case sf::Event::JoystickButtonPressed:
-			if (binding)
-				binding->bind(joystick->action(e.joystickButton.button));
+	if (SFML_EVENT_CHECK(e, sf::Event::KeyPressed))
+	{
+		ach::EventKeyboard s;
 
-			break;
+		SFML_EVENT_FILL_KEYBOARD(e, s, sf::Event::KeyPressed);
 
-
-		case sf::Event::JoystickMoved:
-			if (binding)
-				binding->bind(joystick->action(e.joystickMove.axis, e.joystickMove.position));
-
-			break;
+		if (binding)
+			binding->bind(s.key);
+	}
 
 
-		default:
-			break;
+	if (SFML_EVENT_CHECK(e, sf::Event::JoystickButtonPressed))
+	{
+		ach::EventJoystick s;
+
+		SFML_EVENT_FILL_JOYSTICK_BUTTON(e, s, sf::Event::JoystickButtonPressed)
+
+		if (binding)
+			binding->bind(joystick->action(s.button));
+	}
+
+
+	if (SFML_EVENT_CHECK(e, sf::Event::JoystickMoved))
+	{
+		ach::EventJoystick s;
+
+		SFML_EVENT_FILL_JOYSTICK_AXIS(e, s, sf::Event::JoystickMoved)
+
+		if (binding)
+			binding->bind(joystick->action(s.axis, s.value));
 	}
 }
 

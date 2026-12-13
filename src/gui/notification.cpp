@@ -9,7 +9,6 @@
 ach::Notification::Notification()
 {
 	box   = new ach::RectangleShape();
-	text  = new sf::Text();
 
 	offset = sf::Vector2f(GUI_NOTIFICATION_Y / 2.0f, GUI_NOTIFICATION_Y / 2.0f);
 
@@ -117,7 +116,8 @@ void ach::Notification::translate()
 ***********************************************************************/
 void ach::Notification::init()
 {
-	sfx = db->getSound(json_object_get_branch_string(dm->data, "Meta.SFX.Achievement"));
+	text = new sf::Text(SFML_TEXT_ARG(*theme->menu.text->font));
+	sfx  = db->getSound(json_object_get_branch_string(dm->data, "Meta.SFX.Achievement"));
 
 	style();
 	translate();

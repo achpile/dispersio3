@@ -11,13 +11,10 @@ ach::Cache::Cache()
 	current  = NULL;
 	process  = NULL;
 	finished = false;
-	text     = new sf::Text();
+	text     = NULL;
 
 	campaign = json_object_get_branch(dm->data, "Data.Game.Campaign");
 	cache    = json_object_get_branch(dm->data, "Data.Game.Cache");
-
-	text->setPosition(5.0f, 5.0f);
-	text->setOutlineThickness(3.0f);
 }
 
 
@@ -60,6 +57,23 @@ void ach::Cache::render()
 	text->setString(getPlaytime());
 
 	rm->draw(text, ach::RenderLayer::rlGUI);
+}
+
+
+
+/***********************************************************************
+     * Cache
+     * create
+
+***********************************************************************/
+void ach::Cache::create()
+{
+	text = new sf::Text(SFML_TEXT_ARG(*theme->menu.text->font));
+
+	text->setPosition(sf::Vector2f(5.0f, 5.0f));
+	text->setOutlineThickness(3.0f);
+
+	style();
 }
 
 

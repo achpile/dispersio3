@@ -13,6 +13,7 @@
 #include <math.h>
 
 #include <random>
+#include <algorithm>
 #include <ctime>
 
 #include <SFML/Audio.hpp>

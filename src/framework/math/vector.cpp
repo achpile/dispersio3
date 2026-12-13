@@ -150,7 +150,7 @@ sf::Vector2i vector_mult_i(sf::Vector2i a, sf::Vector2i b)
 ***********************************************************************/
 sf::Vector2f vector_placement(sf::FloatRect dest, sf::FloatRect rect)
 {
-	return sf::Vector2f(dest.left + dest.width / 2.0f, dest.top + dest.height - rect.height / 2.0f);
+	return sf::Vector2f(SFML_RECT_LEFT(dest) + SFML_RECT_WIDTH(dest) / 2.0f, SFML_RECT_TOP(dest) + SFML_RECT_HEIGHT(dest) - SFML_RECT_HEIGHT(rect) / 2.0f);
 }
 
 
@@ -185,10 +185,10 @@ sf::Vector2i vector_json_tile(json_t *j, const char *x, const char *y)
 ***********************************************************************/
 sf::FloatRect vector_json_rect(json_t *j)
 {
-	return sf::FloatRect(json_object_get_real(j, "x"     ),
-	                     json_object_get_real(j, "y"     ),
-	                     json_object_get_real(j, "width" ),
-	                     json_object_get_real(j, "height"));
+	return sf::FloatRect(SFML_RECT_ARG((float)json_object_get_real(j, "x"     ),
+	                                   (float)json_object_get_real(j, "y"     ),
+	                                   (float)json_object_get_real(j, "width" ),
+	                                   (float)json_object_get_real(j, "height")));
 }
 
 

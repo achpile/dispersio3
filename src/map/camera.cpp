@@ -10,9 +10,8 @@ ach::Camera::Camera(ach::Map *_map)
 {
 	map      = _map;
 	follower = NULL;
-	viewport = sf::FloatRect(0, 0, RENDER_LAYER_GAME_X, RENDER_LAYER_GAME_Y);
-
-	view.reset(viewport);
+	viewport = sf::FloatRect(SFML_RECT_ARG(0, 0, RENDER_LAYER_GAME_X, RENDER_LAYER_GAME_Y));
+	view     = sf::View(viewport);
 }
 
 
@@ -41,13 +40,14 @@ void ach::Camera::update()
 	if (!area.contains(follower->pos))
 		set(map->findMapArea(follower->pos));
 
-	viewport.left = round(follower->pos.x - RENDER_LAYER_GAME_X / 2.0f);
-	viewport.top  = round(follower->pos.y - RENDER_LAYER_GAME_Y / 2.0f);
+	SFML_RECT_LEFT(viewport) = round(follower->pos.x - RENDER_LAYER_GAME_X / 2.0f);
+	SFML_RECT_TOP (viewport) = round(follower->pos.y - RENDER_LAYER_GAME_Y / 2.0f);
 
-	viewport.left = interval_set(viewport.left, area.left, area.left + area.width  - viewport.width );
-	viewport.top  = interval_set(viewport.top , area.top , area.top  + area.height - viewport.height);
+	SFML_RECT_LEFT(viewport) = interval_set(SFML_RECT_LEFT(viewport), SFML_RECT_LEFT(area), SFML_RECT_LEFT(area) + SFML_RECT_WIDTH (area) - SFML_RECT_WIDTH (viewport));
+	SFML_RECT_TOP (viewport) = interval_set(SFML_RECT_TOP (viewport), SFML_RECT_TOP (area), SFML_RECT_TOP (area) + SFML_RECT_HEIGHT(area) - SFML_RECT_HEIGHT(viewport));
 
-	view.reset(viewport);
+	view = sf::View(viewport);
+
 	rm->setView(view);
 }
 
@@ -73,8 +73,8 @@ bool ach::Camera::check(sf::Vector2f v, bool _area)
 ***********************************************************************/
 bool ach::Camera::check(sf::FloatRect r, bool _area)
 {
-	if (_area) return area.intersects(r);
-	else       return viewport.intersects(r);
+	if (_area) return SFML_RECT_INTERSECTS(area    , r);
+	else       return SFML_RECT_INTERSECTS(viewport, r);
 }
 
 

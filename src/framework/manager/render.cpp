@@ -98,7 +98,7 @@ void ach::RenderManager::display(sf::RenderWindow *window)
 ***********************************************************************/
 void ach::RenderManager::resize(sf::RenderWindow *window)
 {
-	window->setView(sf::View(sf::FloatRect(0, 0, window->getSize().x, window->getSize().y)));
+	window->setView(sf::View(sf::FloatRect(SFML_RECT_ARG(0, 0, (float)window->getSize().x, (float)window->getSize().y))));
 
 	bg->resize(window);
 	game->resize(window);

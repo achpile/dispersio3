@@ -12,7 +12,7 @@ ach::Cabinet::Cabinet()
 	cabinet = db->getSprite(json_object_get_branch_string(dm->data, "Meta.GFX.UI.Cabinet"))->spr;
 
 	cabinet->spr->setOrigin(sf::Vector2f(0.0f, 0.0f));
-	cabinet->spr->setPosition((RENDER_LAYER_GUI_X - cabinet->size.x) / 2.0f, RENDER_LAYER_GUI_Y - cabinet->size.y);
+	cabinet->spr->setPosition(sf::Vector2f((RENDER_LAYER_GUI_X - cabinet->size.x) / 2.0f, RENDER_LAYER_GUI_Y - cabinet->size.y));
 }
 
 

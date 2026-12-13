@@ -23,7 +23,7 @@ namespace ach
 		void create();
 		void resize();
 		void events();
-		void event(sf::Event e);
+		void event(SFML_EVENT_DECL e);
 
 		void stateSet(ach::GameState s);
 		void stateSwitch();

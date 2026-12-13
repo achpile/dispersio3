@@ -9,7 +9,7 @@ void sfml_load_font(sf::Font **font, const char *filename)
 {
 	(*font) = new sf::Font();
 
-	if (!(*font)->loadFromFile(filename))
+	if (!SFML_FONT_LOAD(*font, filename))
 		logger->log(ach::LogLevel::llError, "Error loading font: '%s'", filename);
 }
 

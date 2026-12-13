@@ -11,9 +11,8 @@ static void str_utf8_iterate(std::string::const_iterator& it, std::string::const
 		return;
 
 	unsigned char c;
-	size_t res = 1;
 
-	for (++it; last != it; ++it, ++res)
+	for (++it; last != it; ++it)
 	{
 		c = *it;
 

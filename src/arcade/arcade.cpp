@@ -18,14 +18,12 @@ ach::Arcade::Arcade(ach::ArcadeGame _game, bool select)
 	rank    = records->getRankScore(game);
 
 	tex     = new sf::RenderTexture();
-	spr     = new sf::Sprite();
-	text    = new sf::Text();
+	text    = new sf::Text(SFML_TEXT_ARG(*theme->arcade->font));
 	border  = new ach::RectangleShape(sf::Vector2f(ARCADE_BORDER_WIDTH, ARCADE_BORDER_HEIGHT));
 
 	pick    = db->getSound(json_object_get_branch_string(dm->data, "Meta.Arcade.Misc.Pick"))->snd;
 	over    = db->getSound(json_object_get_branch_string(dm->data, "Meta.Arcade.Misc.Over"))->snd;
 
-	text->setFont(*theme->arcade->font);
 	text->setCharacterSize(theme->arcade->size);
 	text->setFillColor(theme->arcade->color);
 
@@ -35,12 +33,13 @@ ach::Arcade::Arcade(ach::ArcadeGame _game, bool select)
 	border->setOutlineColor(sf::Color::White);
 	border->setOutlineThickness(1);
 
-	tex->create(ARCADE_SIZE, ARCADE_SIZE);
+	SFML_RENDERTEXTURE_INIT(tex, ARCADE_SIZE, ARCADE_SIZE);
+
 	tex->setRepeated(false);
 	tex->setActive(true);
 	tex->setSmooth(false);
 
-	spr->setTexture(tex->getTexture());
+	spr = new sf::Sprite(tex->getTexture());
 
 	score.reset();
 

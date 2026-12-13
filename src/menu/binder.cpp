@@ -11,7 +11,7 @@ bool ach::MenuItemBinder::assign(ach::ControlAction act, sf::Keyboard::Key code)
 	if (!keyboard)
 		return false;
 
-	if (code == sf::Keyboard::Unknown)
+	if (code == sf::Keyboard::Key::Unknown)
 		return false;
 
 	return binder->bind(act, code);

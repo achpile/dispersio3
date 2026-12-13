@@ -265,31 +265,33 @@ void ach::ArcadeBrickOut::collideTile(int i, int j)
 	sf::FloatRect sqr;
 	sf::FloatRect rect;
 
-	sqr  = sf::FloatRect(pos.x                , pos.y                , ARCADE_SQUARE    , ARCADE_SQUARE    );
-	rect = sf::FloatRect(i * ARCADE_BRICKOUT_W, j * ARCADE_BRICKOUT_H, ARCADE_BRICKOUT_W, ARCADE_BRICKOUT_H);
+	sqr  = sf::FloatRect(SFML_RECT_ARG((float)pos.x                , (float)pos.y                , ARCADE_SQUARE    , ARCADE_SQUARE    ));
+	rect = sf::FloatRect(SFML_RECT_ARG((float)i * ARCADE_BRICKOUT_W, (float)j * ARCADE_BRICKOUT_H, ARCADE_BRICKOUT_W, ARCADE_BRICKOUT_H));
 
-	if (!rect.intersects(sqr, intersection))
+	if (!SFML_RECT_INTERSECTS(rect, sqr))
 		return;
 
-	if (fabs(intersection.width ) < 0.1f) return;
-	if (fabs(intersection.height) < 0.1f) return;
+	SFML_RECT_INTERSECTION(rect, sqr, intersection);
+
+	if (fabs(SFML_RECT_WIDTH (intersection)) < 0.1f) return;
+	if (fabs(SFML_RECT_HEIGHT(intersection)) < 0.1f) return;
 
 	score.increase();
 	sm->play(hit);
 
-	if (fabs(intersection.width) > fabs(intersection.height))
+	if (fabs(SFML_RECT_WIDTH(intersection)) > fabs(SFML_RECT_HEIGHT(intersection)))
 	{
 		vel.y = -vel.y;
 
-		if (pos.y < rect.top) pos.y -= fabs(intersection.height);
-		else                  pos.y += fabs(intersection.height);
+		if (pos.y < SFML_RECT_TOP(rect)) pos.y -= fabs(SFML_RECT_HEIGHT(intersection));
+		else                             pos.y += fabs(SFML_RECT_HEIGHT(intersection));
 	}
 	else
 	{
 		vel.x = -vel.x;
 
-		if (pos.x < rect.left) pos.y -= fabs(intersection.width);
-		else                   pos.y += fabs(intersection.width);
+		if (pos.x < SFML_RECT_LEFT(rect)) pos.y -= fabs(SFML_RECT_WIDTH(intersection));
+		else                              pos.y += fabs(SFML_RECT_WIDTH(intersection));
 	}
 
 	tiles[i][j] = false;

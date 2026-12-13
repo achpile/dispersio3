@@ -75,16 +75,12 @@ void ach::StateStart::render()
      * event
 
 ***********************************************************************/
-void ach::StateStart::event(sf::Event e)
+void ach::StateStart::event(SFML_EVENT_DECL e)
 {
-	switch (e.type)
+	if (SFML_EVENT_CHECK(e, sf::Event::MouseButtonReleased  ) ||
+	    SFML_EVENT_CHECK(e, sf::Event::KeyPressed           ) ||
+	    SFML_EVENT_CHECK(e, sf::Event::JoystickButtonPressed))
 	{
-		case sf::Event::MouseButtonReleased:
-		case sf::Event::KeyPressed:
-		case sf::Event::JoystickButtonPressed:
-			slideshow->next();
-
-		default:
-			break;
+		slideshow->next();
 	}
 }

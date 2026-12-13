@@ -395,8 +395,8 @@ void ach::ArcadeTetris::move(int dx, int dy)
 void ach::ArcadeTetris::renderSquare(int x, int y, sf::Color color)
 {
 	square->setFillColor(color);
-	square->setPosition(ARCADE_TETRIS_OFFSET + ARCADE_SQUARE * x,
-	                    ARCADE_OFFSET_Y      + ARCADE_SQUARE * y);
+	square->setPosition(sf::Vector2f(ARCADE_TETRIS_OFFSET + ARCADE_SQUARE * x,
+	                                 ARCADE_OFFSET_Y      + ARCADE_SQUARE * y));
 
 	tex->draw(*square);
 }

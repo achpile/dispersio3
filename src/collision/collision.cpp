@@ -41,11 +41,11 @@ void ach::Collision::split(sf::Vector2i _size)
 {
 	sf::FloatRect area;
 
-	area.width  = PHYS_AREA_WIDTH;
-	area.height = PHYS_AREA_HEIGHT;
+	SFML_RECT_WIDTH (area) = PHYS_AREA_WIDTH;
+	SFML_RECT_HEIGHT(area) = PHYS_AREA_HEIGHT;
 
-	size.x = ceil((float)_size.x / area.width);
-	size.y = ceil((float)_size.y / area.height);
+	size.x = ceil((float)_size.x / SFML_RECT_WIDTH (area));
+	size.y = ceil((float)_size.y / SFML_RECT_HEIGHT(area));
 	quad   = new ach::Quadrant**[size.x];
 
 	for (int x = 0; x < size.x; x++)
@@ -56,8 +56,8 @@ void ach::Collision::split(sf::Vector2i _size)
 		{
 			quad[x][y] = new ach::Quadrant();
 
-			area.left = area.width  * x;
-			area.top  = area.height * y;
+			SFML_RECT_LEFT(area) = SFML_RECT_WIDTH (area) * x;
+			SFML_RECT_TOP (area) = SFML_RECT_HEIGHT(area) * y;
 
 			list_foreach(lines)
 				if (collision_box_vs_line(area, lines[i]->line, NULL, NULL))
@@ -80,11 +80,11 @@ void ach::Collision::fill(std::vector<ach::PhysLine*> *list, long filter, sf::Fl
 	sf::Vector2i from;
 	sf::Vector2i to;
 
-	from.x = floor((rect->left) / PHYS_AREA_WIDTH );
-	from.y = floor((rect->top ) / PHYS_AREA_HEIGHT);
+	from.x = floor((SFML_RECT_P_LEFT(rect)) / PHYS_AREA_WIDTH );
+	from.y = floor((SFML_RECT_P_TOP (rect)) / PHYS_AREA_HEIGHT);
 
-	to.x = ceil((rect->left + rect->width ) / PHYS_AREA_WIDTH );
-	to.y = ceil((rect->top  + rect->height) / PHYS_AREA_HEIGHT);
+	to.x = ceil((SFML_RECT_P_LEFT(rect) + SFML_RECT_P_WIDTH (rect)) / PHYS_AREA_WIDTH );
+	to.y = ceil((SFML_RECT_P_TOP (rect) + SFML_RECT_P_HEIGHT(rect)) / PHYS_AREA_HEIGHT);
 
 	from.x = std::max(from.x, 0);
 	from.y = std::max(from.y, 0);

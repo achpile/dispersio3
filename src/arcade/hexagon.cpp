@@ -13,22 +13,22 @@ ach::ArcadeHexagon::ArcadeHexagon(bool select) : Arcade(ach::ArcadeGame::agHexag
 	shape  = new sf::ConvexShape(4);
 
 	out    = new sf::RenderTexture();
-	screen = new sf::Sprite();
 
 	cntr   = sf::Vector2f(ARCADE_BORDER_WIDTH / 2, ARCADE_BORDER_HEIGHT / 2);
 
-	out->create(ARCADE_BORDER_WIDTH, ARCADE_BORDER_HEIGHT);
+	SFML_RENDERTEXTURE_INIT(out, ARCADE_BORDER_WIDTH, ARCADE_BORDER_HEIGHT);
+
 	out->setRepeated(false);
 	out->setActive(true);
 	out->setSmooth(false);
 
-	screen->setTexture(out->getTexture());
+	screen = new sf::Sprite(out->getTexture());
 	screen->setPosition(offset);
 
-	player->setOrigin(2, 2);
+	player->setOrigin(sf::Vector2f(2, 2));
 	player->setFillColor(sf::Color::Green);
 
-	center->setOrigin  (ARCADE_HEXAGON_RADIUS   , ARCADE_HEXAGON_RADIUS   );
+	center->setOrigin(sf::Vector2f(ARCADE_HEXAGON_RADIUS, ARCADE_HEXAGON_RADIUS));
 	center->setPosition(cntr);
 	center->setFillColor(sf::Color::Transparent);
 	center->setOutlineColor(sf::Color::White);
@@ -113,7 +113,7 @@ void ach::ArcadeHexagon::process()
 ***********************************************************************/
 void ach::ArcadeHexagon::draw()
 {
-	center->setRotation((rot + MATH_PI / 6.0f) * MATH_DEG);
+	center->setRotation(SFML_ANGLE_ARG((rot + MATH_PI / 6.0f) * MATH_DEG));
 	player->setPosition(convert(pos, ARCADE_HEXAGON_OFFSET));
 
 	out->clear(sf::Color::Transparent);
@@ -253,7 +253,7 @@ void ach::ArcadeHexagon::renderLine(int i)
 	line[0].position = convert(i, ARCADE_HEXAGON_RADIUS);
 	line[1].position = convert(i, ARCADE_BORDER_HEIGHT );
 
-	out->draw(line, 2, sf::Lines);
+	out->draw(line, 2, sf::PrimitiveType::Lines);
 }
 
 

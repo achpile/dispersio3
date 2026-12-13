@@ -11,7 +11,7 @@ ach::Status::Status()
 	width = 500.0f;
 	pos   = sf::Vector2f(150.0f, 10.0f);
 	box   = new ach::RectangleShape();
-	text  = new sf::Text();
+	text  = new sf::Text(SFML_TEXT_ARG(*theme->menu.text->font));
 
 	box->setPosition(pos);
 	box->setOutlineThickness(MENU_THICKNESS);

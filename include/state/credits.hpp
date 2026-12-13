@@ -24,7 +24,7 @@ namespace ach
 
 		void update();
 		void render();
-		void event(sf::Event);
+		void event(SFML_EVENT_DECL e);
 
 		void fill();
 		void translations();
@@ -35,7 +35,7 @@ namespace ach
 		int            getSize  (ach::CreditsWeight weight);
 		float          getOffset(ach::CreditsWeight weight);
 		ach::TextAlign getAlign (ach::CreditsWeight weight);
-		sf::Uint32     getStyle (ach::CreditsWeight weight);
+		uint32_t       getStyle (ach::CreditsWeight weight);
 	};
 }
 

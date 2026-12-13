@@ -27,7 +27,6 @@ namespace ach
 		int           getFrameRate();
 
 		sf::VideoMode getWindowMode();
-		sf::Uint32    getWindowStyle();
 		sf::Vector2i  getWindowPosition();
 
 		void          setWindowSize(sf::Vector2u size);

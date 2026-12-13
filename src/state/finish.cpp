@@ -11,13 +11,12 @@ ach::StateFinish::StateFinish()
 	life    = 0.0f;
 	anykey  = lm->get("UI.Stats.AnyKey");
 	caption = lm->get("UI.Stats.Congratulations");
-	text    = new sf::Text();
+	text    = new sf::Text(SFML_TEXT_ARG(*theme->credits->font));
 
 	lines.push_back(new ach::Statistic(lm->get("UI.Stats.Playtime" ), cache->getPlaytime() ));
 	lines.push_back(new ach::Statistic(lm->get("UI.Stats.Deaths"   ), cache->getDeaths()   ));
 	lines.push_back(new ach::Statistic(lm->get("UI.Stats.Collected"), cache->getCollected()));
 
-	text->setFont(*theme->credits->font);
 	text->setFillColor(theme->credits->color);
 
 	if (cache->difficulty >= ach::Difficulty::gdEasy  ) records->setLeaderboard("Easy"  , cache->playtime);
@@ -94,20 +93,16 @@ void ach::StateFinish::render()
      * event
 
 ***********************************************************************/
-void ach::StateFinish::event(sf::Event e)
+void ach::StateFinish::event(SFML_EVENT_DECL e)
 {
 	if (life < (lines.size() + 1) * FINISH_STEP)
 		return;
 
 
-	switch (e.type)
+	if (SFML_EVENT_CHECK(e, sf::Event::MouseButtonReleased  ) ||
+	    SFML_EVENT_CHECK(e, sf::Event::KeyPressed           ) ||
+	    SFML_EVENT_CHECK(e, sf::Event::JoystickButtonPressed))
 	{
-		case sf::Event::MouseButtonReleased:
-		case sf::Event::KeyPressed:
-		case sf::Event::JoystickButtonPressed:
-			app->stateSet(ach::GameState::gsCredits);
-
-		default:
-			break;
+		app->stateSet(ach::GameState::gsCredits);
 	}
 }

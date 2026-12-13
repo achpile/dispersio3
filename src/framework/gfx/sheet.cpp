@@ -19,15 +19,14 @@ ach::Sheet::Sheet(const char *filename, unsigned int _frames, ach::SheetOrigin o
 
 	step = tex->getSize().x / frames;
 	size = sf::Vector2f(step, tex->getSize().y);
-	rect = sf::IntRect(0, 0, step, tex->getSize().y);
+	rect = sf::IntRect(SFML_RECT_ARG(0, 0, step, (int)tex->getSize().y));
 
 
 	for (unsigned int i = 0; i < frames; i++)
 	{
-		rect.left = i * step;
+		SFML_RECT_LEFT(rect) = i * step;
 
-		spr.push_back(new sf::Sprite());
-		spr[i]->setTexture(*tex);
+		spr.push_back(new sf::Sprite(*tex));
 		spr[i]->setTextureRect(rect);
 		spr[i]->setOrigin(getOrigin(origin));
 	}

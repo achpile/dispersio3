@@ -41,9 +41,9 @@ void ach::StateCredits::update()
 	float offset = tm->get(true) * CREDITS_SPEED;
 
 	list_foreach(lines)
-		lines[i]->move(0, -offset);
+		lines[i]->move(sf::Vector2f(0, -offset));
 
-	if (lines.back()->getGlobalBounds().top < -lines.back()->getGlobalBounds().height)
+	if (SFML_RECT_TOP(lines.back()->getGlobalBounds()) < -SFML_RECT_HEIGHT(lines.back()->getGlobalBounds()))
 		app->stateSet(ach::GameState::gsMenu);
 
 	stars->update();
@@ -73,17 +73,13 @@ void ach::StateCredits::render()
      * event
 
 ***********************************************************************/
-void ach::StateCredits::event(sf::Event e)
+void ach::StateCredits::event(SFML_EVENT_DECL e)
 {
-	switch (e.type)
+	if (SFML_EVENT_CHECK(e, sf::Event::MouseButtonReleased  ) ||
+	    SFML_EVENT_CHECK(e, sf::Event::KeyPressed           ) ||
+	    SFML_EVENT_CHECK(e, sf::Event::JoystickButtonPressed))
 	{
-		case sf::Event::MouseButtonReleased:
-		case sf::Event::KeyPressed:
-		case sf::Event::JoystickButtonPressed:
-			app->stateSet(ach::GameState::gsMenu);
-
-		default:
-			break;
+		app->stateSet(ach::GameState::gsMenu);
 	}
 }
 
@@ -207,12 +203,11 @@ void ach::StateCredits::translations()
 ***********************************************************************/
 void ach::StateCredits::add(sf::String string, ach::CreditsWeight weight)
 {
-	sf::Text *line = new sf::Text();
+	sf::Text *line = new sf::Text(SFML_TEXT_ARG(*theme->credits->font));
 
-	line->setFont(*theme->credits->font);
 	line->setString(string);
 	line->setCharacterSize(getSize(weight));
-	line->setPosition(text_align(line, CREDITS_LEFT, RENDER_LAYER_GUI_X - CREDITS_LEFT * 2, getAlign(weight)), pos);
+	line->setPosition(sf::Vector2f(text_align(line, CREDITS_LEFT, RENDER_LAYER_GUI_X - CREDITS_LEFT * 2, getAlign(weight)), pos));
 	line->setStyle(getStyle(weight));
 	line->setFillColor(theme->credits->color);
 
@@ -297,7 +292,7 @@ ach::TextAlign ach::StateCredits::getAlign(ach::CreditsWeight weight)
      * getStyle
 
 ***********************************************************************/
-sf::Uint32 ach::StateCredits::getStyle(ach::CreditsWeight weight)
+uint32_t ach::StateCredits::getStyle(ach::CreditsWeight weight)
 {
 	switch (weight)
 	{

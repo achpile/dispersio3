@@ -39,8 +39,8 @@ float orient_rect_min(ach::Orientation o, sf::FloatRect r)
 {
 	switch (o)
 	{
-		case ach::Orientation::oVertical   : return r.top;
-		case ach::Orientation::oHorizontal : return r.left;
+		case ach::Orientation::oVertical   : return SFML_RECT_TOP (r);
+		case ach::Orientation::oHorizontal : return SFML_RECT_LEFT(r);
 		case ach::Orientation::oCount      : return 0.0f;
 	}
 
@@ -57,8 +57,8 @@ float orient_rect_max(ach::Orientation o, sf::FloatRect r)
 {
 	switch (o)
 	{
-		case ach::Orientation::oVertical   : return r.top  + r.height;
-		case ach::Orientation::oHorizontal : return r.left + r.width;
+		case ach::Orientation::oVertical   : return SFML_RECT_TOP (r) + SFML_RECT_HEIGHT(r);
+		case ach::Orientation::oHorizontal : return SFML_RECT_LEFT(r) + SFML_RECT_WIDTH (r);
 		case ach::Orientation::oCount      : return 0.0f;
 	}
 
@@ -75,8 +75,8 @@ float orient_rect_size(ach::Orientation o, sf::FloatRect r)
 {
 	switch (o)
 	{
-		case ach::Orientation::oVertical   : return r.height;
-		case ach::Orientation::oHorizontal : return r.width;
+		case ach::Orientation::oVertical   : return SFML_RECT_HEIGHT(r);
+		case ach::Orientation::oHorizontal : return SFML_RECT_WIDTH (r);
 		case ach::Orientation::oCount      : return 0.0f;
 	}
 

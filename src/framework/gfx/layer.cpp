@@ -8,7 +8,7 @@
 ***********************************************************************/
 ach::Layer::Layer()
 {
-	spr = new sf::Sprite();
+	spr = NULL;
 	tex = new sf::RenderTexture();
 
 	initialized = false;
@@ -23,7 +23,9 @@ ach::Layer::Layer()
 ***********************************************************************/
 ach::Layer::~Layer()
 {
-	delete spr;
+	if (spr)
+		delete spr;
+
 	delete tex;
 }
 
@@ -36,12 +38,14 @@ ach::Layer::~Layer()
 ***********************************************************************/
 void ach::Layer::init(int width, int height, bool smooth)
 {
-	tex->create(width, height);
+	SFML_RENDERTEXTURE_INIT(tex, width, height);
+
 	tex->setRepeated(false);
 	tex->setActive(true);
 	tex->setSmooth(smooth);
 
-	spr->setTexture(tex->getTexture());
+	spr = new sf::Sprite(tex->getTexture());
+
 	spr->setOrigin(sf::Vector2f(width / 2.0f, height / 2.0f));
 
 	size        = sf::Vector2i(width, height);
@@ -64,7 +68,7 @@ void ach::Layer::resize(sf::RenderWindow *window)
 	                       (float)window->getSize().y / size.y);
 
 	spr->setPosition(sf::Vector2f(window->getSize()) / 2.0f);
-	spr->setScale(scale, scale);
+	spr->setScale(sf::Vector2f(scale, scale));
 }
 
 
@@ -181,5 +185,5 @@ sf::Vector2f ach::Layer::transform(sf::Vector2f v)
 	if (!initialized)
 		return v;
 
-	return spr->getInverseTransform().transformPoint(v.x, v.y);
+	return spr->getInverseTransform().transformPoint(v);
 }

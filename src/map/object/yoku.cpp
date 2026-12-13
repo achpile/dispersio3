@@ -98,7 +98,7 @@ void ach::MapObjectYoku::state()
 ***********************************************************************/
 void ach::MapObjectYoku::push(ach::Phys *character)
 {
-	if (!phys.rect.intersects(character->rect))
+	if (!SFML_RECT_INTERSECTS(phys.rect, character->rect))
 		return;
 
 	sf::Vector2f off = sf::Vector2f(0.0f, 0.0f);
@@ -106,10 +106,10 @@ void ach::MapObjectYoku::push(ach::Phys *character)
 	sf::Vector2f lt  = rect_lt(phys.rect) - character->pos;
 	sf::Vector2f rb  = rect_rb(phys.rect) - character->pos;
 
-	lt.x -= character->rect.width  / 2.0f;
-	lt.y -= character->rect.height / 2.0f;
-	rb.x += character->rect.width  / 2.0f;
-	rb.y += character->rect.height / 2.0f;
+	lt.x -= SFML_RECT_WIDTH (character->rect) / 2.0f;
+	lt.y -= SFML_RECT_HEIGHT(character->rect) / 2.0f;
+	rb.x += SFML_RECT_WIDTH (character->rect) / 2.0f;
+	rb.y += SFML_RECT_HEIGHT(character->rect) / 2.0f;
 
 	off.x = (fabs(lt.x) < fabs(rb.x)) ? lt.x : rb.x;
 	off.y = (fabs(lt.y) < fabs(rb.y)) ? lt.y : rb.y;

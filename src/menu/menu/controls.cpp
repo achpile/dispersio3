@@ -39,7 +39,7 @@ void ach::Menu::controls()
 ***********************************************************************/
 bool ach::Menu::inside(sf::Vector2f v)
 {
-	return sf::FloatRect(pos.x, line(0), width, current->items.size() * spacing).contains(v);
+	return sf::FloatRect(SFML_RECT_ARG(pos.x, line(0), width, current->items.size() * spacing)).contains(v);
 }
 
 

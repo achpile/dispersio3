@@ -10,7 +10,7 @@ ach::ParticleSystem::ParticleSystem(float size)
 {
 	spr = new sf::RectangleShape(sf::Vector2f(size, size));
 
-	spr->setOrigin(size / 2.0f, size / 2.0f);
+	spr->setOrigin(sf::Vector2f(size / 2.0f, size / 2.0f));
 }
 
 
@@ -24,7 +24,7 @@ ach::ParticleSystem::ParticleSystem(sf::Vector2f size)
 {
 	spr = new sf::RectangleShape(size);
 
-	spr->setOrigin(size.x / 2.0f, size.y / 2.0f);
+	spr->setOrigin(sf::Vector2f(size.x / 2.0f, size.y / 2.0f));
 }
 
 

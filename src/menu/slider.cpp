@@ -45,10 +45,10 @@ ach::MenuItemSlider::~MenuItemSlider()
 void ach::MenuItemSlider::style()
 {
 	box->setSize(sf::Vector2f(menu->theme->text->spacing() * MENU_SLIDER_SIZE, menu->theme->text->spacing()));
-	box->setOrigin(menu->theme->text->spacing() * MENU_SLIDER_SIZE, 0);
+	box->setOrigin(sf::Vector2f(menu->theme->text->spacing() * MENU_SLIDER_SIZE, 0));
 	box->setOutlineColor(menu->theme->text->color);
 
-	fill->setOrigin(menu->theme->text->spacing() * MENU_SLIDER_SIZE - MENU_BOX_SHRINK / 2, - MENU_BOX_SHRINK / 2);
+	fill->setOrigin(sf::Vector2f(menu->theme->text->spacing() * MENU_SLIDER_SIZE - MENU_BOX_SHRINK / 2, - MENU_BOX_SHRINK / 2));
 	fill->setFillColor(menu->theme->box->border);
 }
 
@@ -83,8 +83,8 @@ void ach::MenuItemSlider::action(int d)
 ***********************************************************************/
 void ach::MenuItemSlider::render(int i)
 {
-	box->setPosition (menu->right(), menu->line(i));
-	fill->setPosition(menu->right(), menu->line(i));
+	box->setPosition (sf::Vector2f(menu->right(), menu->line(i)));
+	fill->setPosition(sf::Vector2f(menu->right(), menu->line(i)));
 
 	fill->setSize(sf::Vector2f((menu->theme->text->spacing() * MENU_SLIDER_SIZE - MENU_BOX_SHRINK) * (value - min) / (max - min), menu->theme->text->spacing() - MENU_BOX_SHRINK));
 

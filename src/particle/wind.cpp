@@ -20,7 +20,7 @@ ach::ParticleSystemWind::ParticleSystemWind(sf::FloatRect _rect, ach::Direction 
 	side   = orient_rect_size(!dir_orient(dir), rect);
 	offset = orient_rect_min (!dir_orient(dir), rect);
 
-	count  = ceil(rect.width * rect.height * PARTICLE_WIND_DENSITY);
+	count  = ceil(SFML_RECT_WIDTH(rect) * SFML_RECT_HEIGHT(rect) * PARTICLE_WIND_DENSITY);
 	freq   = orient_rect_size(dir_orient(dir), rect) / (count * speed * 4.0f);
 
 	for (int i = 0; i < count; i++)

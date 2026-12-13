@@ -14,7 +14,7 @@ ach::Shader::Shader(const char *code)
 		return;
 	}
 
-	shader.loadFromMemory(code, sf::Shader::Fragment);
+	shader.loadFromMemory(code, sf::Shader::Type::Fragment);
 
 	states = sf::RenderStates(&shader);
 }

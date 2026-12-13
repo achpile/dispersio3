@@ -9,8 +9,10 @@ bool collision_box_vs_box(sf::FloatRect box, sf::FloatRect rect, sf::Vector2f *c
 {
 	sf::FloatRect intersection;
 
-	if (!box.intersects(rect, intersection))
+	if (!SFML_RECT_INTERSECTS(box, rect))
 		return false;
+
+	SFML_RECT_INTERSECTION(box, rect, intersection);
 
 	if (c) *c = rect_center(intersection);
 	if (n) *n = vector_norm(rect_center(box) - rect_center(rect));
@@ -31,11 +33,11 @@ bool collision_box_vs_circle(sf::FloatRect box, sf::Vector2f center, float r, sf
 	t.x = center.x;
 	t.y = center.y;
 
-	if (center.x < box.left)             t.x = box.left;
-	if (center.x > box.left + box.width) t.x = box.left + box.width;
+	if (center.x < SFML_RECT_LEFT(box))                        t.x = SFML_RECT_LEFT(box);
+	if (center.x > SFML_RECT_LEFT(box) + SFML_RECT_WIDTH(box)) t.x = SFML_RECT_LEFT(box) + SFML_RECT_WIDTH(box);
 
-	if (center.y < box.top             ) t.y = box.top;
-	if (center.y > box.top + box.height) t.y = box.top + box.height;
+	if (center.y < SFML_RECT_TOP(box)                        ) t.y = SFML_RECT_TOP(box);
+	if (center.y > SFML_RECT_TOP(box) + SFML_RECT_HEIGHT(box)) t.y = SFML_RECT_TOP(box) + SFML_RECT_HEIGHT(box);
 
 	if (sqrt(math_sqr(center.x - t.x) + math_sqr(center.y - t.y)) > r)
 		return false;
@@ -66,17 +68,17 @@ bool collision_box_vs_line(sf::FloatRect box, ach::Line solid, sf::Vector2f *c, 
 	float dist;
 
 
-	quad.x = interval_side(solid.a.x, box.left, box.left + box.width );
-	quad.y = interval_side(solid.a.y, box.top , box.top  + box.height);
+	quad.x = interval_side(solid.a.x, SFML_RECT_LEFT(box), SFML_RECT_LEFT(box) + SFML_RECT_WIDTH (box));
+	quad.y = interval_side(solid.a.y, SFML_RECT_TOP (box), SFML_RECT_TOP (box) + SFML_RECT_HEIGHT(box));
 
-	candidate.x = box.left;
-	candidate.y = box.top;
+	candidate.x = SFML_RECT_LEFT(box);
+	candidate.y = SFML_RECT_TOP (box);
 
 	if (quad.x == SIDE_RIGHT)
-		candidate.x += box.width;
+		candidate.x += SFML_RECT_WIDTH(box);
 
 	if (quad.y == SIDE_RIGHT)
-		candidate.y += box.height;
+		candidate.y += SFML_RECT_HEIGHT(box);
 
 
 	if (!quad.x && !quad.y)
@@ -109,7 +111,7 @@ bool collision_box_vs_line(sf::FloatRect box, ach::Line solid, sf::Vector2f *c, 
 		normal.x = 0;
 		normal.y = quad.y;
 
-		if (!interval_check(coord.x, box.left, box.left + box.width))
+		if (!interval_check(coord.x, SFML_RECT_LEFT(box), SFML_RECT_LEFT(box) + SFML_RECT_WIDTH(box)))
 			return false;
 	}
 	else
@@ -120,7 +122,7 @@ bool collision_box_vs_line(sf::FloatRect box, ach::Line solid, sf::Vector2f *c, 
 		normal.x = quad.x;
 		normal.y = 0;
 
-		if (!interval_check(coord.y, box.top, box.top + box.height))
+		if (!interval_check(coord.y, SFML_RECT_TOP(box), SFML_RECT_TOP(box) + SFML_RECT_HEIGHT(box)))
 			return false;
 	}
 

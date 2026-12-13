@@ -82,7 +82,7 @@ void ach::ProcessWorld::render()
      * event
 
 ***********************************************************************/
-void ach::ProcessWorld::event(sf::Event e)
+void ach::ProcessWorld::event(SFML_EVENT_DECL e)
 {
 	switch (state)
 	{

@@ -8,15 +8,12 @@
 ***********************************************************************/
 ach::Sprite::Sprite(const char *filename, bool repeated, bool centered)
 {
-	spr = new sf::Sprite();
-
 	sfml_load_texture(&tex, filename);
 
 	tex->setSmooth(false);
 	tex->setRepeated(repeated);
 
-	spr->setTexture(*tex);
-
+	spr  = new sf::Sprite(*tex);
 	size = sf::Vector2f(tex->getSize());
 
 	if (centered)

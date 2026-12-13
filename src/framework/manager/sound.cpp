@@ -39,7 +39,7 @@ void ach::SoundManager::update()
 
 	for (unsigned int i = 0; i < sound.size();)
 	{
-		if (sound[i]->getStatus() == sf::Sound::Stopped)
+		if (sound[i]->getStatus() == sf::Sound::Status::Stopped)
 		{
 			delete sound[i];
 			sound.erase(sound.begin() + i);
@@ -75,9 +75,8 @@ void ach::SoundManager::add()
 {
 	while (!buf.empty())
 	{
-		sf::Sound *sfx = new sf::Sound();
+		sf::Sound *sfx = new sf::Sound(*buf.back());
 
-		sfx->setBuffer(*buf.back());
 		sfx->setVolume(settings->getVolumeSound());
 		sfx->play();
 

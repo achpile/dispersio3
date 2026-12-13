@@ -45,11 +45,11 @@ ach::MenuItemCheckbox::~MenuItemCheckbox()
 void ach::MenuItemCheckbox::style()
 {
 	box->setSize(sf::Vector2f(menu->theme->text->spacing(), menu->theme->text->spacing()));
-	box->setOrigin(menu->theme->text->spacing(), 0);
+	box->setOrigin(sf::Vector2f(menu->theme->text->spacing(), 0));
 	box->setOutlineColor(menu->theme->text->color);
 
 	fill->setSize(sf::Vector2f(menu->theme->text->spacing() - MENU_BOX_SHRINK, menu->theme->text->spacing() - MENU_BOX_SHRINK));
-	fill->setOrigin(menu->theme->text->spacing() - MENU_BOX_SHRINK / 2, - MENU_BOX_SHRINK / 2);
+	fill->setOrigin(sf::Vector2f(menu->theme->text->spacing() - MENU_BOX_SHRINK / 2, - MENU_BOX_SHRINK / 2));
 	fill->setFillColor(menu->theme->box->border);
 }
 
@@ -80,8 +80,8 @@ void ach::MenuItemCheckbox::action()
 ***********************************************************************/
 void ach::MenuItemCheckbox::render(int i)
 {
-	box->setPosition (menu->right(), menu->line(i));
-	fill->setPosition(menu->right(), menu->line(i));
+	box->setPosition (sf::Vector2f(menu->right(), menu->line(i)));
+	fill->setPosition(sf::Vector2f(menu->right(), menu->line(i)));
 
 	rm->draw(box , ach::RenderLayer::rlGUI);
 

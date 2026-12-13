@@ -111,7 +111,7 @@ void ach::LevelSelect::render()
      * event
 
 ***********************************************************************/
-void ach::LevelSelect::event(sf::Event e)
+void ach::LevelSelect::event(SFML_EVENT_DECL e)
 {
 	menu->event(e);
 }

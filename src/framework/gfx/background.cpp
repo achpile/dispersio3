@@ -33,7 +33,7 @@ ach::Background::~Background()
 ***********************************************************************/
 void ach::Background::render(float offset)
 {
-	spr->spr->setTextureRect(sf::IntRect(offset * factor * corr / scale, 0, rect.x, rect.y));
+	spr->spr->setTextureRect(sf::IntRect(SFML_RECT_ARG((int)(offset * factor * corr / scale), 0, rect.x, rect.y)));
 
 	rm->draw(spr->spr, ach::RenderLayer::rlBG);
 }

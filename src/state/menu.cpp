@@ -20,7 +20,7 @@ ach::StateMenu::StateMenu()
 	menu->setWidthE(500);
 	menu->setHeightE(300);
 
-	logo->spr->setPosition(RENDER_LAYER_GUI_X / 2, logo->tex->getSize().y / 2 + MENU_LOGO_OFFSET);
+	logo->spr->setPosition(sf::Vector2f(RENDER_LAYER_GUI_X / 2, logo->tex->getSize().y / 2 + MENU_LOGO_OFFSET));
 
 	fill();
 
@@ -84,7 +84,7 @@ void ach::StateMenu::render()
      * event
 
 ***********************************************************************/
-void ach::StateMenu::event(sf::Event e)
+void ach::StateMenu::event(SFML_EVENT_DECL e)
 {
 	switch (state)
 	{

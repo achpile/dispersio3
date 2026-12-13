@@ -100,22 +100,22 @@ bool ach::Joystick::check(ach::JoystickCode code)
 {
 	switch (code)
 	{
-		case ach::JoystickCode::jcAxisXminus   : return axis(sf::Joystick::X   , -1);
-		case ach::JoystickCode::jcAxisXplus    : return axis(sf::Joystick::X   ,  1);
-		case ach::JoystickCode::jcAxisYminus   : return axis(sf::Joystick::Y   , -1);
-		case ach::JoystickCode::jcAxisYplus    : return axis(sf::Joystick::Y   ,  1);
-		case ach::JoystickCode::jcAxisZminus   : return axis(sf::Joystick::Z   , -1);
-		case ach::JoystickCode::jcAxisZplus    : return axis(sf::Joystick::Z   ,  1);
-		case ach::JoystickCode::jcAxisRminus   : return axis(sf::Joystick::R   , -1);
-		case ach::JoystickCode::jcAxisRplus    : return axis(sf::Joystick::R   ,  1);
-		case ach::JoystickCode::jcAxisUminus   : return axis(sf::Joystick::U   , -1);
-		case ach::JoystickCode::jcAxisUplus    : return axis(sf::Joystick::U   ,  1);
-		case ach::JoystickCode::jcAxisVminus   : return axis(sf::Joystick::V   , -1);
-		case ach::JoystickCode::jcAxisVplus    : return axis(sf::Joystick::V   ,  1);
-		case ach::JoystickCode::jcAxisPovXminus: return axis(sf::Joystick::PovX, -1);
-		case ach::JoystickCode::jcAxisPovXplus : return axis(sf::Joystick::PovX,  1);
-		case ach::JoystickCode::jcAxisPovYminus: return axis(sf::Joystick::PovY, -1);
-		case ach::JoystickCode::jcAxisPovYplus : return axis(sf::Joystick::PovY,  1);
+		case ach::JoystickCode::jcAxisXminus   : return axis(sf::Joystick::Axis::X   , -1);
+		case ach::JoystickCode::jcAxisXplus    : return axis(sf::Joystick::Axis::X   ,  1);
+		case ach::JoystickCode::jcAxisYminus   : return axis(sf::Joystick::Axis::Y   , -1);
+		case ach::JoystickCode::jcAxisYplus    : return axis(sf::Joystick::Axis::Y   ,  1);
+		case ach::JoystickCode::jcAxisZminus   : return axis(sf::Joystick::Axis::Z   , -1);
+		case ach::JoystickCode::jcAxisZplus    : return axis(sf::Joystick::Axis::Z   ,  1);
+		case ach::JoystickCode::jcAxisRminus   : return axis(sf::Joystick::Axis::R   , -1);
+		case ach::JoystickCode::jcAxisRplus    : return axis(sf::Joystick::Axis::R   ,  1);
+		case ach::JoystickCode::jcAxisUminus   : return axis(sf::Joystick::Axis::U   , -1);
+		case ach::JoystickCode::jcAxisUplus    : return axis(sf::Joystick::Axis::U   ,  1);
+		case ach::JoystickCode::jcAxisVminus   : return axis(sf::Joystick::Axis::V   , -1);
+		case ach::JoystickCode::jcAxisVplus    : return axis(sf::Joystick::Axis::V   ,  1);
+		case ach::JoystickCode::jcAxisPovXminus: return axis(sf::Joystick::Axis::PovX, -1);
+		case ach::JoystickCode::jcAxisPovXplus : return axis(sf::Joystick::Axis::PovX,  1);
+		case ach::JoystickCode::jcAxisPovYminus: return axis(sf::Joystick::Axis::PovY, -1);
+		case ach::JoystickCode::jcAxisPovYplus : return axis(sf::Joystick::Axis::PovY,  1);
 
 		case ach::JoystickCode::jcButton1      : return button( 0);
 		case ach::JoystickCode::jcButton2      : return button( 1);
@@ -218,14 +218,14 @@ ach::JoystickCode ach::Joystick::action(sf::Joystick::Axis axis, float value)
 
 	switch (axis)
 	{
-		case sf::Joystick::X   : return (value < 0) ? ach::JoystickCode::jcAxisXminus    : ach::JoystickCode::jcAxisXplus;
-		case sf::Joystick::Y   : return (value < 0) ? ach::JoystickCode::jcAxisYminus    : ach::JoystickCode::jcAxisYplus;
-		case sf::Joystick::Z   : return (value < 0) ? ach::JoystickCode::jcAxisZminus    : ach::JoystickCode::jcAxisZplus;
-		case sf::Joystick::R   : return (value < 0) ? ach::JoystickCode::jcAxisRminus    : ach::JoystickCode::jcAxisRplus;
-		case sf::Joystick::U   : return (value < 0) ? ach::JoystickCode::jcAxisUminus    : ach::JoystickCode::jcAxisUplus;
-		case sf::Joystick::V   : return (value < 0) ? ach::JoystickCode::jcAxisVminus    : ach::JoystickCode::jcAxisVplus;
-		case sf::Joystick::PovX: return (value < 0) ? ach::JoystickCode::jcAxisPovXminus : ach::JoystickCode::jcAxisPovXplus;
-		case sf::Joystick::PovY: return (value < 0) ? ach::JoystickCode::jcAxisPovYminus : ach::JoystickCode::jcAxisPovYplus;
+		case sf::Joystick::Axis::X   : return (value < 0) ? ach::JoystickCode::jcAxisXminus    : ach::JoystickCode::jcAxisXplus;
+		case sf::Joystick::Axis::Y   : return (value < 0) ? ach::JoystickCode::jcAxisYminus    : ach::JoystickCode::jcAxisYplus;
+		case sf::Joystick::Axis::Z   : return (value < 0) ? ach::JoystickCode::jcAxisZminus    : ach::JoystickCode::jcAxisZplus;
+		case sf::Joystick::Axis::R   : return (value < 0) ? ach::JoystickCode::jcAxisRminus    : ach::JoystickCode::jcAxisRplus;
+		case sf::Joystick::Axis::U   : return (value < 0) ? ach::JoystickCode::jcAxisUminus    : ach::JoystickCode::jcAxisUplus;
+		case sf::Joystick::Axis::V   : return (value < 0) ? ach::JoystickCode::jcAxisVminus    : ach::JoystickCode::jcAxisVplus;
+		case sf::Joystick::Axis::PovX: return (value < 0) ? ach::JoystickCode::jcAxisPovXminus : ach::JoystickCode::jcAxisPovXplus;
+		case sf::Joystick::Axis::PovY: return (value < 0) ? ach::JoystickCode::jcAxisPovYminus : ach::JoystickCode::jcAxisPovYplus;
 	}
 
 	return ach::JoystickCode::jcUnknown;

@@ -57,7 +57,7 @@ ach::App::App()
 	lm->check();
 	lm->refresh();
 	theme->refresh();
-	cache->style();
+	cache->create();
 	notify->init();
 
 	stateSet(ach::GameState::gsStart);
@@ -142,9 +142,9 @@ void ach::App::update()
 ***********************************************************************/
 void ach::App::events()
 {
-	sf::Event e;
+	SFML_EVENT_DECL e;
 
-	while (window->pollEvent(e))
+	while (SFML_EVENT_POLL(window, e))
 		event(e);
 
 	isIgnored = false;
@@ -157,32 +157,30 @@ void ach::App::events()
      * event
 
 ***********************************************************************/
-void ach::App::event(sf::Event e)
+void ach::App::event(SFML_EVENT_DECL e)
 {
-	switch (e.type)
+	if (SFML_EVENT_CHECK(e, sf::Event::Closed))
+		window->close();
+
+	if (SFML_EVENT_CHECK(e, sf::Event::Resized))
+		resize();
+
+	if (SFML_EVENT_CHECK(e, sf::Event::JoystickConnected))
 	{
-		case sf::Event::Closed:
-			window->close();
-			break;
+		ach::EventJoystick s;
 
+		SFML_EVENT_FILL_JOYSTICK(e, s, sf::Event::JoystickConnected);
 
-		case sf::Event::Resized:
-			resize();
-			break;
+		joystick->connection(s.id, true);
+	}
 
+	if (SFML_EVENT_CHECK(e, sf::Event::JoystickDisconnected))
+	{
+		ach::EventJoystick s;
 
-		case sf::Event::JoystickConnected:
-			joystick->connection(e.joystickConnect.joystickId, true);
-			break;
+		SFML_EVENT_FILL_JOYSTICK(e, s, sf::Event::JoystickDisconnected);
 
-
-		case sf::Event::JoystickDisconnected:
-			joystick->connection(e.joystickConnect.joystickId, false);
-			break;
-
-
-		default:
-			break;
+		joystick->connection(s.id, false);
 	}
 
 	if (state && !isIgnored)
@@ -288,15 +286,13 @@ void ach::App::create()
 
 	window = new sf::RenderWindow(settings->getWindowMode(),
 	                              PROJECT_NAME " v" PROJECT_VERS,
-	                              settings->getWindowStyle());
+	                              SFML_WINDOW_STYLE(settings->isFullscreen()));
 
 	window->setMouseCursorVisible(true);
 	window->setFramerateLimit(settings->getFrameRate());
 	window->setVerticalSyncEnabled(true);
 	window->setPosition(settings->getWindowPosition());
-	window->setIcon(icon.getSize().x,
-	                icon.getSize().y,
-	                icon.getPixelsPtr());
+	window->setIcon(SFML_VECTOR_ARG(icon.getSize().x, icon.getSize().y), icon.getPixelsPtr());
 
 	rm->resize(window);
 }

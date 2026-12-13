@@ -9,7 +9,7 @@
 ach::Achievements::Achievements()
 {
 	box    = new ach::RectangleShape();
-	text   = new sf::Text();
+	text   = new sf::Text(SFML_TEXT_ARG(*theme->menu.text->font));
 
 	active = false;
 	pos    = sf::Vector2f((RENDER_LAYER_GUI_X - GUI_ACHIEVEMENT_W) / 2.0f, GUI_ACHIEVEMENT_Y);
@@ -68,15 +68,17 @@ void ach::Achievements::render()
      * event
 
 ***********************************************************************/
-void ach::Achievements::event(sf::Event e)
+void ach::Achievements::event(SFML_EVENT_DECL e)
 {
-	if (e.type != sf::Event::MouseButtonReleased)
-		return;
+	if (SFML_EVENT_CHECK(e, sf::Event::MouseButtonReleased))
+	{
+		ach::EventMouse s;
 
-	if (e.mouseButton.button != sf::Mouse::Button::Left)
-		return;
+		SFML_EVENT_FILL_MOUSE_CLICK(e, s, sf::Event::MouseButtonReleased)
 
-	click(rm->transform(ach::RenderLayer::rlGUI, sf::Vector2f(e.mouseButton.x, e.mouseButton.y)));
+		if (s.button == sf::Mouse::Button::Left)
+			click(rm->transform(ach::RenderLayer::rlGUI, sf::Vector2f(s.pos)));
+	}
 }
 
 
@@ -129,9 +131,9 @@ void ach::Achievements::controls()
 ***********************************************************************/
 void ach::Achievements::click(sf::Vector2f c)
 {
-	if (sf::FloatRect(pos.x + (GUI_ACHIEVEMENT_W - 100.0f) / 2.0f, pos.y + GUI_ACHIEVEMENT_O / 2.0f                            , 100.0f, 30.0f).contains(c)) move(-1);
-	if (sf::FloatRect(pos.x + (GUI_ACHIEVEMENT_W - 100.0f) / 2.0f, pos.y - GUI_ACHIEVEMENT_O        - 20.0f + GUI_ACHIEVEMENT_H, 100.0f, 30.0f).contains(c)) move( 1);
-	if (sf::FloatRect(pos.x + (GUI_ACHIEVEMENT_W - 100.0f) / 2.0f, pos.y - GUI_ACHIEVEMENT_O / 2.0f - 10.0f + GUI_ACHIEVEMENT_H, 100.0f, 30.0f).contains(c)) quit();
+	if (sf::FloatRect(SFML_RECT_ARG(pos.x + (GUI_ACHIEVEMENT_W - 100.0f) / 2.0f, pos.y + GUI_ACHIEVEMENT_O / 2.0f                            , 100.0f, 30.0f)).contains(c)) move(-1);
+	if (sf::FloatRect(SFML_RECT_ARG(pos.x + (GUI_ACHIEVEMENT_W - 100.0f) / 2.0f, pos.y - GUI_ACHIEVEMENT_O        - 20.0f + GUI_ACHIEVEMENT_H, 100.0f, 30.0f)).contains(c)) move( 1);
+	if (sf::FloatRect(SFML_RECT_ARG(pos.x + (GUI_ACHIEVEMENT_W - 100.0f) / 2.0f, pos.y - GUI_ACHIEVEMENT_O / 2.0f - 10.0f + GUI_ACHIEVEMENT_H, 100.0f, 30.0f)).contains(c)) quit();
 }
 
 

@@ -64,7 +64,7 @@ void ach::ControlKey::reset()
 ***********************************************************************/
 void ach::ControlKey::clear(bool keyboard)
 {
-	if (keyboard) key = sf::Keyboard::Unknown;
+	if (keyboard) key = sf::Keyboard::Key::Unknown;
 	else          joy = ach::JoystickCode::jcUnknown;
 }
 

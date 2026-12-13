@@ -116,7 +116,7 @@ bool ach::MapObject::intersects(sf::FloatRect rect)
 	if (hidden)
 		return false;
 
-	return phys.rect.intersects(rect);
+	return SFML_RECT_INTERSECTS(phys.rect, rect);
 }
 
 

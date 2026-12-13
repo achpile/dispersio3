@@ -17,8 +17,8 @@ ach::MapObjectNPC::MapObjectNPC(ach::ProcessWorld *_world, json_t *obj) : MapObj
 	setModel(base->model);
 
 	spawn  = phys.pos;
-	min   += phys.rect.width / 2.0f;
-	max   -= phys.rect.width / 2.0f;
+	min   += SFML_RECT_WIDTH(phys.rect) / 2.0f;
+	max   -= SFML_RECT_WIDTH(phys.rect) / 2.0f;
 }
 
 
