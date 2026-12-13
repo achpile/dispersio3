@@ -47,7 +47,7 @@ void ach::Line::calc()
 {
 	v = b - a;
 	l = vector_len(v);
-	n = vector_norm(vector_perpendicular(v));
+	n = (l) ? vector_norm(vector_perpendicular(v)) : sf::Vector2f(0.0f, 0.0f);
 
 	SFML_RECT_LEFT  (r) = std::min(a.x, b.x);
 	SFML_RECT_TOP   (r) = std::min(a.y, b.y);
