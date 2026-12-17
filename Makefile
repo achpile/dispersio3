@@ -41,7 +41,7 @@ ECHO     = @echo
 PYTHON   = @python3
 BASH     = @bash
 MKDIR    = @mkdir -p
-INSTALL  = @cp -R -t
+COPY     = @cp -R -t
 CLEAN    = @rm -rf
 
 NORMAL   = "\033[0m"
@@ -60,17 +60,18 @@ LDFLAGS  = -static-libstdc++ \
            -lsfml-system     \
            -lsfml-audio      \
            -lm               \
-           -ljansson         \
-           -lsteam_api
+           -ljansson
 
-CFLAGS   = -Wall            \
-           -Wextra          \
-           -Werror          \
+STFLAGS  = -lsteam_api
+
+CFLAGS   = -Wall             \
+           -Wextra           \
+           -Werror           \
            -std=c++17       \
            -I$(INCLUDE)
 
-SFLAGS   = -v               \
-           -A               \
+SFLAGS   = -v                \
+           -A                \
            -m
 
 
@@ -85,15 +86,15 @@ info:
 	$(ECHO) $(PURPLE) "Threads  " $(NORMAL) : $(YELLOW)$(CORES)$(NORMAL)
 	$(ECHO) $(PURPLE) "Files    " $(NORMAL) : $(YELLOW)$(TOTAL)$(NORMAL)
 	$(ECHO)
-	$(ECHO) $(RED) "C flags  " $(NORMAL) : $(YELLOW)$(CFLAGS) $(NORMAL)
-	$(ECHO) $(RED) "LD flags " $(NORMAL) : $(YELLOW)$(LDFLAGS)$(NORMAL)
+	$(ECHO) $(RED) "C flags  " $(NORMAL) : $(YELLOW)$(CFLAGS)             $(NORMAL)
+	$(ECHO) $(RED) "LD flags " $(NORMAL) : $(YELLOW)$(LDFLAGS) $(STFLAGS) $(NORMAL)
 	$(ECHO)
 
 
 $(PROJECT): $(OBJ)
 	$(ECHO)
 	$(ECHO) $(CYAN) "Linking  " $(NORMAL) : $(PROJECT)
-	$(CC) $(OBJ) -o $(PROJECT) $(LDFLAGS)
+	$(CC) $(OBJ) -o $(PROJECT) $(LDFLAGS) $(STFLAGS)
 
 	$(ECHO) $(CYAN) "Stripping" $(NORMAL) : $(PROJECT)
 	$(STRIP) $(PROJECT)
@@ -118,8 +119,8 @@ prepare:
 
 
 install: prepare $(DATA)
-	$(MKDIR) $(DEST)
-	$(INSTALL) $(DEST) $(DATA)
+	$(MKDIR) $(DESTDIR)$(PREFIX)
+	$(COPY)  $(DESTDIR)$(PREFIX) $(DATA)
 
 
 clean:

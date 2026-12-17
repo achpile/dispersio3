@@ -1,0 +1,5 @@
+IF ( RELEASE_DEBIAN )
+        SET ( RELEASE_CFLAGS "-DPATH_SAVE='~/.local/share/dungeonry/' -DPATH_DATA='/usr/share/games/dungeonry'" )
+        SET ( RELEASE_LFLAGS "" )
+        SET ( PLATFORM_LIBS     )
+ENDIF ()
