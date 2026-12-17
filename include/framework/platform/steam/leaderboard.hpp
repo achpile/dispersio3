@@ -1,26 +1,9 @@
-#ifndef __FRAMEWORK_STEAM_LEADERBOARD
-#define __FRAMEWORK_STEAM_LEADERBOARD
+#ifndef __FRAMEWORK_PLATFORM_STEAM_LEADERBOARD
+#define __FRAMEWORK_PLATFORM_STEAM_LEADERBOARD
 
 
 namespace ach
 {
-	enum LeaderboardStatus
-	{
-		lsLoading,
-		lsSuccess,
-		lsFailed,
-		lsNoData
-	};
-
-
-	enum LeaderboardClass
-	{
-		lcNearest,
-		lcFriends,
-		lcBest,
-	};
-
-
 	enum LeaderboardCallback
 	{
 		lbcFindLeaderboard = k_iSteamUserStatsCallbacks + 4,
@@ -29,11 +12,9 @@ namespace ach
 	};
 
 
-	struct Leaderboard
+	struct LeaderboardSteam : Leaderboard
 	{
-		std::vector<ach::LeaderboardEntry> entries;
-		ach::LeaderboardStatus             status;
-		SteamLeaderboard_t                 handle;
+		SteamLeaderboard_t handle;
 
 		SteamAPICall_t hSteamAPICallFind;
 		SteamAPICall_t hSteamAPICallDown;
@@ -41,21 +22,14 @@ namespace ach
 		SteamAPICall_t hSteamAPICallHigh;
 		SteamAPICall_t hSteamAPICallBest;
 
-		int   high;
-		int   best;
-		int   rank;
 
-		char  name[STR_LEN_NAME];
-		bool  initialized;
-		bool  synced;
-		bool  time;
-
-
-		 Leaderboard(const char *_name, bool _time);
-		~Leaderboard();
+		 LeaderboardSteam(const char *_name, bool _time);
+		~LeaderboardSteam();
 
 		void init();
 		void update(ISteamUtils *utils);
+
+		bool busy();
 
 		void setHighscore(int score);
 		void getHighscore();

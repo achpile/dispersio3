@@ -1,4 +1,5 @@
 #include "meta/headers.hpp"
+#ifdef SUPPORT_STEAM
 
 
 /***********************************************************************
@@ -164,7 +165,7 @@ void ach::Steam::setHighscore(const char *name, unsigned int score)
 	if (!name)
 		return;
 
-	ach::Leaderboard *lb = getLeaderboard(name);
+	ach::LeaderboardSteam *lb = getLeaderboard(name);
 
 	if (!lb)
 	{
@@ -196,7 +197,7 @@ unsigned int ach::Steam::getHighscore(const char *name)
 	if (!name)
 		return 0;
 
-	ach::Leaderboard *lb = getLeaderboard(name);
+	ach::LeaderboardSteam *lb = getLeaderboard(name);
 
 	if (!lb)
 		return 0;
@@ -222,7 +223,7 @@ unsigned int ach::Steam::getBestscore(const char *name)
 	if (!name)
 		return 0;
 
-	ach::Leaderboard *lb = getLeaderboard(name);
+	ach::LeaderboardSteam *lb = getLeaderboard(name);
 
 	if (!lb)
 		return 0;
@@ -237,10 +238,22 @@ unsigned int ach::Steam::getBestscore(const char *name)
 
 /***********************************************************************
      * Steam
+     * addLeaderboard
+
+***********************************************************************/
+void ach::Steam::addLeaderboard(const char *name, bool time)
+{
+	leaderboards.push_back(new ach::LeaderboardSteam(name, time));
+}
+
+
+
+/***********************************************************************
+     * Steam
      * getLeaderboard
 
 ***********************************************************************/
-ach::Leaderboard* ach::Steam::getLeaderboard(const char *name)
+ach::LeaderboardSteam* ach::Steam::getLeaderboard(const char *name)
 {
 	if (!name)
 		return NULL;
@@ -266,3 +279,5 @@ const char* ach::Steam::language()
 
 	return SteamApps()->GetCurrentGameLanguage();
 }
+
+#endif /* SUPPORT_STEAM */

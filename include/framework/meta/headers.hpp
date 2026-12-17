@@ -6,8 +6,10 @@
 #include "framework/meta/defines.hpp"
 #include "framework/meta/forward.hpp"
 
+#ifdef SUPPORT_STEAM
 #include "framework/steamapi/steam_api.h"
 #include "framework/steamapi/steam_api_flat.h"
+#endif /* SUPPORT_STEAM */
 
 #include "framework/string/pair.hpp"
 #include "framework/string/pair.inl"
@@ -92,16 +94,22 @@
 #include "framework/gfx/layer.hpp"
 #include "framework/gfx/background.hpp"
 
+#include "framework/platform/config.hpp"
+#include "framework/platform/entry.hpp"
+#include "framework/platform/leaderboard.hpp"
+#include "framework/platform/pair.hpp"
+
+#ifdef SUPPORT_STEAM
+#include "framework/platform/steam/leaderboard.hpp"
+#include "framework/platform/steam/steam.hpp"
+#endif /* SUPPORT_STEAM */
+
 #include "framework/manager/language.hpp"
 #include "framework/manager/render.hpp"
 #include "framework/manager/music.hpp"
 #include "framework/manager/sound.hpp"
 #include "framework/manager/time.hpp"
-
-#include "framework/steam/entry.hpp"
-#include "framework/steam/leaderboard.hpp"
-#include "framework/steam/steam.hpp"
-#include "framework/steam/pair.hpp"
+#include "framework/manager/platform.hpp"
 
 #include "framework/text/align.hpp"
 #include "framework/text/draw.hpp"

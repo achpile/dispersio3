@@ -330,7 +330,7 @@ void ach::Leaderboards::add(const char *name, sf::String caption)
 {
 	ach ::LeaderboardsData entry;
 
-	entry.lb      = steam->getLeaderboard(name);
+	entry.lb      = pm->getLeaderboard(name);
 	entry.caption = caption;
 
 	if (entry.lb)

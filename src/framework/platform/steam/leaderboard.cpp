@@ -1,23 +1,15 @@
+#ifdef SUPPORT_STEAM
 #include "meta/headers.hpp"
 
 
 /***********************************************************************
-     * Leaderboard
+     * LeaderboardSteam
      * constructor
 
 ***********************************************************************/
-ach::Leaderboard::Leaderboard(const char *_name, bool _time)
+ach::LeaderboardSteam::LeaderboardSteam(const char *_name, bool _time) : Leaderboard(_name, _time)
 {
-	strncpy(name, _name, STR_LEN_NAME);
-
-	status            = ach::LeaderboardStatus::lsFailed;
-	initialized       = false;
-	synced            = false;
-	time              = _time;
 	handle            = 0;
-	high              = 0;
-	best              = 0;
-	rank              = 0;
 	hSteamAPICallDown = 0;
 	hSteamAPICallHigh = 0;
 	hSteamAPICallBest = 0;
@@ -28,22 +20,22 @@ ach::Leaderboard::Leaderboard(const char *_name, bool _time)
 
 
 /***********************************************************************
-     * Leaderboard
+     * LeaderboardSteam
      * destructor
 
 ***********************************************************************/
-ach::Leaderboard::~Leaderboard()
+ach::LeaderboardSteam::~LeaderboardSteam()
 {
 }
 
 
 
 /***********************************************************************
-     * Leaderboard
+     * LeaderboardSteam
      * init
 
 ***********************************************************************/
-void ach::Leaderboard::init()
+void ach::LeaderboardSteam::init()
 {
 	hSteamAPICallFind = SteamAPI_ISteamUserStats_FindLeaderboard(SteamUserStats(), name);
 }
@@ -51,11 +43,11 @@ void ach::Leaderboard::init()
 
 
 /***********************************************************************
-     * Leaderboard
+     * LeaderboardSteam
      * update
 
 ***********************************************************************/
-void ach::Leaderboard::update(ISteamUtils *utils)
+void ach::LeaderboardSteam::update(ISteamUtils *utils)
 {
 	bool ioError;
 
@@ -149,11 +141,23 @@ void ach::Leaderboard::update(ISteamUtils *utils)
 
 
 /***********************************************************************
-     * Leaderboard
+     * LeaderboardSteam
+     * busy
+
+***********************************************************************/
+bool ach::LeaderboardSteam::busy()
+{
+	return hSteamAPICallLoad || hSteamAPICallBest || hSteamAPICallHigh;
+}
+
+
+
+/***********************************************************************
+     * LeaderboardSteam
      * setHighscore
 
 ***********************************************************************/
-void ach::Leaderboard::setHighscore(int score)
+void ach::LeaderboardSteam::setHighscore(int score)
 {
 	if (!handle)
 		return;
@@ -166,11 +170,11 @@ void ach::Leaderboard::setHighscore(int score)
 
 
 /***********************************************************************
-     * Leaderboard
+     * LeaderboardSteam
      * getLeaderboard
 
 ***********************************************************************/
-void ach::Leaderboard::getLeaderboard(ach::LeaderboardClass lbClass)
+void ach::LeaderboardSteam::getLeaderboard(ach::LeaderboardClass lbClass)
 {
 	if (!handle)
 		return;
@@ -196,11 +200,11 @@ void ach::Leaderboard::getLeaderboard(ach::LeaderboardClass lbClass)
 
 
 /***********************************************************************
-     * Leaderboard
+     * LeaderboardSteam
      * getHighscore
 
 ***********************************************************************/
-void ach::Leaderboard::getHighscore()
+void ach::LeaderboardSteam::getHighscore()
 {
 	if (!handle)
 		return;
@@ -211,11 +215,11 @@ void ach::Leaderboard::getHighscore()
 
 
 /***********************************************************************
-     * Leaderboard
+     * LeaderboardSteam
      * getBestscore
 
 ***********************************************************************/
-void ach::Leaderboard::getBestscore()
+void ach::LeaderboardSteam::getBestscore()
 {
 	if (!handle)
 		return;
@@ -226,11 +230,11 @@ void ach::Leaderboard::getBestscore()
 
 
 /***********************************************************************
-     * Leaderboard
+     * LeaderboardSteam
      * onFindLeaderboard
 
 ***********************************************************************/
-void ach::Leaderboard::onFindLeaderboard(LeaderboardFindResult_t *pCallback, bool bIOFailure)
+void ach::LeaderboardSteam::onFindLeaderboard(LeaderboardFindResult_t *pCallback, bool bIOFailure)
 {
 	if (!pCallback->m_bLeaderboardFound || bIOFailure)
 	{
@@ -246,11 +250,11 @@ void ach::Leaderboard::onFindLeaderboard(LeaderboardFindResult_t *pCallback, boo
 
 
 /***********************************************************************
-     * Leaderboard
+     * LeaderboardSteam
      * onDownloadScore
 
 ***********************************************************************/
-void ach::Leaderboard::onDownloadScore(LeaderboardScoresDownloaded_t *pCallback, bool bIOFailure)
+void ach::LeaderboardSteam::onDownloadScore(LeaderboardScoresDownloaded_t *pCallback, bool bIOFailure)
 {
 	if (bIOFailure)
 	{
@@ -266,7 +270,7 @@ void ach::Leaderboard::onDownloadScore(LeaderboardScoresDownloaded_t *pCallback,
 	for (int i = 0; i < count; i++)
 	{
 		SteamUserStats()->GetDownloadedLeaderboardEntry(pCallback->m_hSteamLeaderboardEntries, i, &data, NULL, 0);
-		entries.push_back(ach::LeaderboardEntry(data.m_nGlobalRank, data.m_nScore, time, data.m_steamIDUser));
+		entries.push_back(ach::LeaderboardEntry(data.m_nGlobalRank, data.m_nScore, time, std::string(SteamFriends()->GetFriendPersonaName(data.m_steamIDUser)), data.m_steamIDUser == pm->steam->ID));
 	}
 
 	if (entries.size()) status = ach::LeaderboardStatus::lsSuccess;
@@ -278,11 +282,11 @@ void ach::Leaderboard::onDownloadScore(LeaderboardScoresDownloaded_t *pCallback,
 
 
 /***********************************************************************
-     * Leaderboard
+     * LeaderboardSteam
      * onDownloadHigh
 
 ***********************************************************************/
-void ach::Leaderboard::onDownloadHigh(LeaderboardScoresDownloaded_t *pCallback, bool bIOFailure)
+void ach::LeaderboardSteam::onDownloadHigh(LeaderboardScoresDownloaded_t *pCallback, bool bIOFailure)
 {
 	if (bIOFailure)
 	{
@@ -305,11 +309,11 @@ void ach::Leaderboard::onDownloadHigh(LeaderboardScoresDownloaded_t *pCallback, 
 
 
 /***********************************************************************
-     * Leaderboard
+     * LeaderboardSteam
      * onDownloadBest
 
 ***********************************************************************/
-void ach::Leaderboard::onDownloadBest(LeaderboardScoresDownloaded_t *pCallback, bool bIOFailure)
+void ach::LeaderboardSteam::onDownloadBest(LeaderboardScoresDownloaded_t *pCallback, bool bIOFailure)
 {
 	if (bIOFailure)
 	{
@@ -331,11 +335,11 @@ void ach::Leaderboard::onDownloadBest(LeaderboardScoresDownloaded_t *pCallback, 
 
 
 /***********************************************************************
-     * Leaderboard
+     * LeaderboardSteam
      * onUploadHiscore
 
 ***********************************************************************/
-void ach::Leaderboard::onUploadHiscore(LeaderboardScoreUploaded_t *pCallback, bool bIOFailure)
+void ach::LeaderboardSteam::onUploadHiscore(LeaderboardScoreUploaded_t *pCallback, bool bIOFailure)
 {
 	if (!pCallback->m_bSuccess || bIOFailure)
 	{
@@ -347,3 +351,5 @@ void ach::Leaderboard::onUploadHiscore(LeaderboardScoreUploaded_t *pCallback, bo
 
 	getHighscore();
 }
+
+#endif /* SUPPORT_STEAM */

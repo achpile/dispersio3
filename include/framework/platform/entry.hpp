@@ -1,5 +1,5 @@
-#ifndef __FRAMEWORK_STEAM_ENTRY
-#define __FRAMEWORK_STEAM_ENTRY
+#ifndef __FRAMEWORK_PLATFORM_ENTRY
+#define __FRAMEWORK_PLATFORM_ENTRY
 
 
 namespace ach
@@ -16,7 +16,7 @@ namespace ach
 		bool          own;
 
 
-		 LeaderboardEntry(unsigned long _rank, unsigned int _score, bool time, CSteamID ID);
+		 LeaderboardEntry(unsigned long _rank, unsigned int _score, bool time, std::string _name, bool _own);
 		~LeaderboardEntry();
 	};
 }

@@ -21,7 +21,7 @@ ach::App::App()
 	checksum  = new ach::Checksum();
 	dm        = new ach::Datamodel();
 	db        = new ach::Database();
-	steam     = new ach::Steam();
+
 	settings  = new ach::Settings();
 	theme     = new ach::Theme();
 	records   = new ach::Records();
@@ -35,6 +35,7 @@ ach::App::App()
 	mm        = new ach::MusicManager();
 	sm        = new ach::SoundManager();
 	tm        = new ach::TimeManager();
+	pm        = new ach::PlatformManager();
 
 	stars     = new ach::ParticleSystemStars(RENDER_LAYER_BG_X, RENDER_LAYER_BG_Y, 70);
 
@@ -76,7 +77,6 @@ ach::App::~App()
 	delete settings;
 	delete theme;
 	delete cache;
-	delete steam;
 	delete records;
 	delete stars;
 	delete db;
@@ -92,6 +92,7 @@ ach::App::~App()
 	delete mm;
 	delete sm;
 	delete tm;
+	delete pm;
 	delete dm;
 }
 
@@ -119,13 +120,13 @@ void ach::App::update()
 	rm->clear();
 	rm->reset();
 
-	steam->update();
 	records->sync();
 	joystick->update();
 	ctrl->update();
 	state->update();
 	notify->update();
 
+	pm->update();
 	mm->update();
 	sm->update();
 

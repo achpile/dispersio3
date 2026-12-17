@@ -298,8 +298,11 @@ void ach::StateMenu::fill()
 
 	menu->add("UI.Menu.Main.Name"        , new ach::MenuItemFolder(menu, "UI.Menu.Main.Records"        ));
 	menu->add("UI.Menu.Main.Records"     , new ach::MenuItemAction(menu, "UI.Menu.Main.Achievements"   , handler_menu_achievements , NULL                                   ));
+
+#ifdef SUPPORT_LEADERBOARDS
 	menu->add("UI.Menu.Main.Records"     , new ach::MenuItemAction(menu, "UI.Menu.Main.Leaderboards"   , handler_menu_leaderboards , json_pack("{s:b}", "Highscores", false)));
 	menu->add("UI.Menu.Main.Records"     , new ach::MenuItemAction(menu, "UI.Menu.Main.Highscores"     , handler_menu_leaderboards , json_pack("{s:b}", "Highscores", true )));
+#endif /* SUPPORT_LEADERBOARDS */
 
 	menu->add("UI.Menu.Main.Name"        , new ach::MenuItemAction(menu, "UI.Menu.Main.Credits"        , handler_common_state      , json_string("credits")));
 	menu->add("UI.Menu.Main.Name"        , new ach::MenuItemAction(menu, "UI.Menu.Misc.Exit"           , handler_common_state      , json_string("end"    )));

@@ -1,5 +1,5 @@
-#ifndef __FRAMEWORK_STEAM_PAIR
-#define __FRAMEWORK_STEAM_PAIR
+#ifndef __FRAMEWORK_PLATFORM_PAIR
+#define __FRAMEWORK_PLATFORM_PAIR
 
 
 extern ach::Pair<ach::LeaderboardStatus> pairLeaderboardStatus[];

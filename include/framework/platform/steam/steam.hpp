@@ -1,12 +1,12 @@
-#ifndef __FRAMEWORK_STEAM_STEAM
-#define __FRAMEWORK_STEAM_STEAM
+#ifndef __FRAMEWORK_PLATFORM_STEAM_STEAM
+#define __FRAMEWORK_PLATFORM_STEAM_STEAM
 
 
 namespace ach
 {
 	struct Steam
 	{
-		std::vector<ach::Leaderboard*> leaderboards;
+		std::vector<ach::LeaderboardSteam*> leaderboards;
 
 		CSteamID      ID;
 
@@ -30,8 +30,9 @@ namespace ach
 		void         setHighscore(const char *name, unsigned int score);
 		unsigned int getHighscore(const char *name);
 		unsigned int getBestscore(const char *name);
+		void         addLeaderboard(const char *name, bool time);
 
-		ach::Leaderboard *getLeaderboard(const char *name);
+		ach::LeaderboardSteam *getLeaderboard(const char *name);
 
 		const char* language();
 	};

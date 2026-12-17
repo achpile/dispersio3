@@ -62,23 +62,23 @@ void ach::Records::init()
 	json_t *item;
 	size_t  index;
 
-	steam->leaderboards.push_back(new ach::Leaderboard("Easy"  , true));
-	steam->leaderboards.push_back(new ach::Leaderboard("Normal", true));
-	steam->leaderboards.push_back(new ach::Leaderboard("Hard"  , true));
+	pm->addLeaderboard("Easy"  , true);
+	pm->addLeaderboard("Normal", true);
+	pm->addLeaderboard("Hard"  , true);
 
 	json_array_foreach(json_object_get_branch(dm->data, "Data.Game.Campaign.MapList"), index, item)
 		if (db->getMap(json_string_value(item))->leaderboard)
-			steam->leaderboards.push_back(new ach::Leaderboard(json_string_value(item), true));
+			pm->addLeaderboard(json_string_value(item), true);
 
 	for (int i = 0; i < ach::ArcadeGame::agCount; i++)
 	{
 		if (i == ach::ArcadeGame::agNone)
 			continue;
 
-		steam->leaderboards.push_back(new ach::Leaderboard(pair_get_string((ach::ArcadeGame)i, pairArcade), false));
+		pm->addLeaderboard(pair_get_string((ach::ArcadeGame)i, pairArcade), false);
 	}
 
-	steam->init();
+	pm->init();
 }
 
 
@@ -111,7 +111,7 @@ void ach::Records::sync()
 	if (synced)
 		return;
 
-	if (!steam->initialized)
+	if (!pm->initialized())
 		return;
 
 	json_t *item;
@@ -155,8 +155,8 @@ void ach::Records::sync()
 void ach::Records::syncAchievement(ach::Achievement achievement)
 {
 	if (getAchievement(achievement))
-		steam->setAchievement(pair_get_string(achievement, pairAchievement));
-	else if (steam->getAchievement(pair_get_string(achievement, pairAchievement)))
+		pm->setAchievement(pair_get_string(achievement, pairAchievement));
+	else if (pm->getAchievement(pair_get_string(achievement, pairAchievement)))
 		json_object_set_boolean(achievements, pair_get_string(achievement, pairAchievement), true);
 }
 
@@ -169,7 +169,7 @@ void ach::Records::syncAchievement(ach::Achievement achievement)
 ***********************************************************************/
 bool ach::Records::syncLeaderboard(const char *name)
 {
-	ach::Leaderboard *lb = steam->getLeaderboard(name);
+	ach::Leaderboard *lb = pm->getLeaderboard(name);
 
 	if (!lb)
 		return true;
@@ -201,7 +201,7 @@ bool ach::Records::syncLeaderboard(const char *name)
 ***********************************************************************/
 bool ach::Records::syncHighscore(ach::ArcadeGame game)
 {
-	ach::Leaderboard *lb = steam->getLeaderboard(pair_get_string(game, pairArcade));
+	ach::Leaderboard *lb = pm->getLeaderboard(pair_get_string(game, pairArcade));
 
 	if (!lb)
 		return true;
@@ -243,7 +243,7 @@ void ach::Records::setAchievement(ach::Achievement achievement)
 		return;
 
 	notify->trigger(achievement);
-	steam->setAchievement(pair_get_string(achievement, pairAchievement));
+	pm->setAchievement(pair_get_string(achievement, pairAchievement));
 
 	json_object_set_boolean(achievements, pair_get_string(achievement, pairAchievement), true);
 	save();
@@ -276,7 +276,7 @@ void ach::Records::setHighscore(ach::ArcadeGame game, int score)
 	if (current >= score)
 		return;
 
-	steam->setHighscore(pair_get_string(game, pairArcade), score);
+	pm->setHighscore(pair_get_string(game, pairArcade), score);
 	json_object_set_integer(highscores, pair_get_string(game, pairArcade),  score);
 	json_object_set_integer(sums      , pair_get_string(game, pairArcade), ~score);
 	save();
@@ -298,7 +298,7 @@ void ach::Records::setLeaderboard(const char *name, float time)
 	if (current && current <= time)
 		return;
 
-	steam->setHighscore(name, time * 1000);
+	pm->setHighscore(name, time * 1000);
 	json_object_set_real(leaderboards, name, time);
 	save();
 }
@@ -348,10 +348,10 @@ float ach::Records::getLeaderboard(const char *name)
 ***********************************************************************/
 float ach::Records::getBestTime(const char *name)
 {
-	if (!steam->initialized)
+	if (!pm->initialized())
 		return 0.0f;
 
-	ach::Leaderboard *lb = steam->getLeaderboard(name);
+	ach::Leaderboard *lb = pm->getLeaderboard(name);
 
 	if (!lb)
 		return 0.0f;
@@ -368,10 +368,10 @@ float ach::Records::getBestTime(const char *name)
 ***********************************************************************/
 int ach::Records::getBestScore(ach::ArcadeGame game)
 {
-	if (!steam->initialized)
+	if (!pm->initialized())
 		return 0;
 
-	ach::Leaderboard *lb = steam->getLeaderboard(pair_get_string(game, pairArcade));
+	ach::Leaderboard *lb = pm->getLeaderboard(pair_get_string(game, pairArcade));
 
 	if (!lb)
 		return 0;
@@ -388,10 +388,10 @@ int ach::Records::getBestScore(ach::ArcadeGame game)
 ***********************************************************************/
 int ach::Records::getRankTime(const char *name)
 {
-	if (!steam->initialized)
+	if (!pm->initialized())
 		return 0;
 
-	ach::Leaderboard *lb = steam->getLeaderboard(name);
+	ach::Leaderboard *lb = pm->getLeaderboard(name);
 
 	if (!lb)
 		return 0;
@@ -408,10 +408,10 @@ int ach::Records::getRankTime(const char *name)
 ***********************************************************************/
 int ach::Records::getRankScore(ach::ArcadeGame game)
 {
-	if (!steam->initialized)
+	if (!pm->initialized())
 		return 0;
 
-	ach::Leaderboard *lb = steam->getLeaderboard(pair_get_string(game, pairArcade));
+	ach::Leaderboard *lb = pm->getLeaderboard(pair_get_string(game, pairArcade));
 
 	if (!lb)
 		return 0;
@@ -428,13 +428,13 @@ int ach::Records::getRankScore(ach::ArcadeGame game)
 ***********************************************************************/
 bool ach::Records::update(ach::ArcadeGame game)
 {
-	if (!steam->initialized)
+	if (!pm->initialized())
 		return true;
 
-	ach::Leaderboard *lb = steam->getLeaderboard(pair_get_string(game, pairArcade));
+	ach::Leaderboard *lb = pm->getLeaderboard(pair_get_string(game, pairArcade));
 
 	if (!lb)
 		return true;
 
-	return !lb->hSteamAPICallLoad && !lb->hSteamAPICallBest && !lb->hSteamAPICallHigh;
+	return !lb->busy();
 }

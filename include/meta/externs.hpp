@@ -8,7 +8,6 @@ extern ach::ParticleSystemStars *stars;
 extern ach::Checksum            *checksum;
 extern ach::Settings            *settings;
 extern ach::Records             *records;
-extern ach::Steam               *steam;
 extern ach::Theme               *theme;
 extern ach::Cache               *cache;
 extern ach::Database            *db;
@@ -23,6 +22,8 @@ extern ach::RenderManager       *rm;
 extern ach::MusicManager        *mm;
 extern ach::SoundManager        *sm;
 extern ach::TimeManager         *tm;
+extern ach::PlatformManager     *pm;
 
 extern ach::Datamodel           *dm;
+
 #endif

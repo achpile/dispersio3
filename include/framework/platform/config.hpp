@@ -1,0 +1,9 @@
+#ifndef __FRAMEWORK_PLATFORM_CONFIG
+#define __FRAMEWORK_PLATFORM_CONFIG
+
+
+#ifdef SUPPORT_STEAM
+#	define SUPPORT_LEADERBOARDS
+#endif
+
+#endif

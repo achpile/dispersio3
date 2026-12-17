@@ -76,14 +76,11 @@ sf::String ach::LanguageManager::getv(const char *format, ...)
 ***********************************************************************/
 void ach::LanguageManager::check()
 {
-	if (!steam->initialized)
-		return;
-
 	if (!settings->isDefault())
 		return;
 
-	if (json_object_getv_branch(dm->data, "Translation.%s", steam->language()))
-		json_object_set_branch_string(settings->data, "Game.Language", steam->language());
+	if (json_object_getv_branch(dm->data, "Translation.%s", pm->language()))
+		json_object_set_branch_string(settings->data, "Game.Language", pm->language());
 }
 
 
