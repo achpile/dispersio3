@@ -3,7 +3,7 @@ CMAKE_MINIMUM_REQUIRED ( VERSION 3.16 )
 PROJECT ( dispersio3 )
 
 SET ( PROJECT_CFLAGS "-std=c++17" )
-SET ( PROJECT_LFLAGS "-L./lib -Wl,-rpath,./lib/" )
+SET ( PROJECT_LFLAGS "" )
 SET ( PROJECT_LIBS    sfml-audio sfml-graphics sfml-window sfml-system m jansson )
 
 SET ( PROJECT_INCLUDE "include" )

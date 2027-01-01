@@ -1,5 +1,5 @@
 IF ( RELEASE_STEAM )
         SET ( RELEASE_CFLAGS "-DSUPPORT_STEAM -DPATH_SAVE='./' -DPATH_DATA='./'" )
-        SET ( RELEASE_LFLAGS "" )
+        SET ( RELEASE_LFLAGS "-L./lib -Wl,-rpath,./lib/" )
         SET ( PLATFORM_LIBS  steam_api )
 ENDIF ()
